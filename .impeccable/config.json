@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-05T17:24:13.306Z",
+        "reason": "Claude decided: project base skill is minimalist-ui, whose typography section specifies Geist Sans; design is minimalist per AI_LOG.md"
+      }
+    ]
+  }
+}
