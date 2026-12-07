@@ -14,14 +14,27 @@ if (kayit !== null) {
 function kaydetVeGoster() {
   localStorage.setItem("devamsizlik-dersler", JSON.stringify(dersler));
 
+  // Arama kutusuna yazılanı küçük harfe çevir. "tr" yazınca İ ve I harfleri Türkçeye göre çevrilir.
+  const aranan = document.getElementById("arama").value.trim().toLocaleLowerCase("tr");
+
   const liste = document.getElementById("ders-listesi");
   liste.innerHTML = "";
+  let gosterilen = 0;
   for (let i = 0; i < dersler.length; i++) {
-    liste.appendChild(kartOlustur(i));
+    const ad = dersler[i].ad.toLocaleLowerCase("tr");
+    // includes, C#'taki Contains gibi: aranan yazı ders adının içinde geçiyor mu?
+    if (ad.includes(aranan)) {
+      liste.appendChild(kartOlustur(i));
+      gosterilen++;
+    }
   }
 
-  // Hiç ders yoksa "Henüz ders eklemedin" yazısı görünür.
+  // Hiç ders yoksa "Henüz ders eklemedin" yazısı görünür, arama kutusu gizlenir.
   document.getElementById("bos-mesaj").hidden = dersler.length > 0;
+  document.getElementById("arac-cubugu").hidden = dersler.length === 0;
+
+  // Ders var ama aramaya uyan yoksa "Aramana uyan ders yok" yazısı görünür.
+  document.getElementById("sonuc-yok").hidden = dersler.length === 0 || gosterilen > 0;
 }
 
 // Tek bir dersin kartını hazırlar. i: dersin listedeki sırası

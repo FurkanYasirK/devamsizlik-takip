@@ -14,6 +14,9 @@
 
 * { box-sizing: border-box; }
 
+/* hidden yazılan öğe, display ayarı olsa bile gizli kalsın */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--zemin);
@@ -91,6 +94,14 @@ h2 {
   margin: 0 0 16px;
   font-size: 1rem;
   font-weight: 600;
+}
+
+/* Arama kutusu */
+.arac-cubugu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .bos-mesaj {
