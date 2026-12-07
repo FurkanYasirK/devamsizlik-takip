@@ -34,7 +34,7 @@
     <section aria-labelledby="dersler-baslik">
       <h2 id="dersler-baslik">Derslerim</h2>
 
-      <!-- Arama ve filtre. Hiç ders yokken JavaScript bu alanı gizler. -->
+      <!-- Arama, filtre ve sıralama. Hiç ders yokken JavaScript bu alanı gizler. -->
       <div id="arac-cubugu" class="arac-cubugu">
         <div class="alan">
           <label for="arama">Ara</label>
@@ -48,6 +48,14 @@
             <option value="yesil">Güvende</option>
             <option value="sari">Son hak</option>
             <option value="kirmizi">Hak bitti</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="siralama">Sırala</label>
+          <select id="siralama" onchange="kaydetVeGoster()">
+            <option value="eklenme">Eklenme sırası</option>
+            <option value="kalan">Az hak kalan</option>
+            <option value="ad">Ders adı (A-Z)</option>
           </select>
         </div>
       </div>

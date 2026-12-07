@@ -97,10 +97,10 @@ h2 {
   font-weight: 600;
 }
 
-/* Arama ve filtre satırı */
+/* Arama, filtre ve sıralama satırı */
 .arac-cubugu {
   display: grid;
-  grid-template-columns: 1fr 160px;
+  grid-template-columns: 1fr 150px 200px;
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -266,4 +266,7 @@ select:focus-visible {
 @media (max-width: 560px) {
   .form { grid-template-columns: 1fr 1fr; }
   .form .alan:first-child { grid-column: 1 / -1; }
+
+  .arac-cubugu { grid-template-columns: 1fr 1fr; }
+  .arac-cubugu .alan:first-child { grid-column: 1 / -1; }
 }

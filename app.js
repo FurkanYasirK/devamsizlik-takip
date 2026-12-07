@@ -20,9 +20,12 @@ function kaydetVeGoster() {
   // Durum kutusunda seçilen değer: hepsi, yesil, sari veya kirmizi
   const filtre = document.getElementById("durum-filtresi").value;
 
-  const liste = document.getElementById("ders-listesi");
-  liste.innerHTML = "";
-  let gosterilen = 0;
+  // Sırala kutusunda seçilen değer: eklenme, kalan veya ad
+  const siralama = document.getElementById("siralama").value;
+
+  // Ekranda gösterilecek derslerin listedeki sıra numaraları.
+  // Butonlar dersi bu numarayla bulduğu için dersin kendisini değil numarasını tutuyoruz.
+  const gosterilecekler = [];
   for (let i = 0; i < dersler.length; i++) {
     const ad = dersler[i].ad.toLocaleLowerCase("tr");
     // includes, C#'taki Contains gibi: aranan yazı ders adının içinde geçiyor mu?
@@ -31,9 +34,29 @@ function kaydetVeGoster() {
     const filtreyeUyuyor = filtre === "hepsi" || filtre === renkBul(dersler[i]);
 
     if (aramayaUyuyor && filtreyeUyuyor) {
-      liste.appendChild(kartOlustur(i));
-      gosterilen++;
+      gosterilecekler.push(i);
     }
+  }
+
+  // Sıralama sadece ekrandaki düzeni değiştirir, kaydedilen liste aynı kalır.
+  // sort, C#'taki Sort gibi: sonuç eksiyse a öne, artıysa b öne geçer.
+  if (siralama === "kalan") {
+    gosterilecekler.sort(function (a, b) {
+      const kalanA = dersler[a].hak - dersler[a].gelmedigim;
+      const kalanB = dersler[b].hak - dersler[b].gelmedigim;
+      return kalanA - kalanB;
+    });
+  } else if (siralama === "ad") {
+    gosterilecekler.sort(function (a, b) {
+      // localeCompare iki yazıyı alfabeye göre karşılaştırır, "tr" ile Ç Ğ İ Ö Ş Ü doğru yere gelir.
+      return dersler[a].ad.localeCompare(dersler[b].ad, "tr");
+    });
+  }
+
+  const liste = document.getElementById("ders-listesi");
+  liste.innerHTML = "";
+  for (let j = 0; j < gosterilecekler.length; j++) {
+    liste.appendChild(kartOlustur(gosterilecekler[j]));
   }
 
   // Hiç ders yoksa "Henüz ders eklemedin" yazısı görünür, arama kutusu gizlenir.
@@ -41,7 +64,7 @@ function kaydetVeGoster() {
   document.getElementById("arac-cubugu").hidden = dersler.length === 0;
 
   // Ders var ama aramaya veya filtreye uyan yoksa "uyan ders yok" yazısı görünür.
-  document.getElementById("sonuc-yok").hidden = dersler.length === 0 || gosterilen > 0;
+  document.getElementById("sonuc-yok").hidden = dersler.length === 0 || gosterilecekler.length > 0;
 }
 
 // Dersin kalan hakkına göre rengini bulur.
