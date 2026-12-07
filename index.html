@@ -71,6 +71,15 @@
     </footer>
   </main>
 
+  <!-- Ders silinince altta birkaç saniye görünen bildirim.
+       role="status" sayesinde ekran okuyucu "... silindi" yazısını sesli okur. -->
+  <div role="status">
+    <div id="bildirim" class="bildirim" hidden>
+      <span id="bildirim-yazi"></span>
+      <button class="geri-al-buton" type="button" onclick="geriAl()">Geri al</button>
+    </div>
+  </div>
+
   <script src="app.js" defer></script>
 </body>
 </html>

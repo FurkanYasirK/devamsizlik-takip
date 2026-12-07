@@ -251,6 +251,45 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+/* Silme sonrası "Geri al" bildirimi: ekranın altında ortada sabit durur */
+.bildirim {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 4px 4px 4px 16px;
+  border-radius: 8px;
+  background: var(--koyu);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.geri-al-buton {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.geri-al-buton:hover { background: #333333; }
+
+/* Koyu zeminde odak çizgisi beyaz olsun */
+.geri-al-buton:focus-visible { outline-color: #FFFFFF; }
+
 /* Alt bilgi */
 .alt {
   margin-top: 56px;

@@ -151,12 +151,38 @@ function azalt(i) {
   kaydetVeGoster();
 }
 
-// Sil butonu. Önce kullanıcıya sorar.
+// Son silinen ders ve listedeki yeri. "Geri al" basılırsa ders bu yere geri konur.
+let silinenDers = null;
+let silinenSira = 0;
+let bildirimSayaci = null; // Bildirimi birkaç saniye sonra kapatan zamanlayıcı
+
+// Sil butonu. Dersi hemen siler, ekranın altında "Geri al" bildirimi gösterir.
 function sil(i) {
-  if (confirm(dersler[i].ad + " dersi silinsin mi?")) {
-    dersler.splice(i, 1); // Listeden i. dersi siler, C#'taki RemoveAt gibi
-    kaydetVeGoster();
-  }
+  silinenDers = dersler[i];
+  silinenSira = i;
+  dersler.splice(i, 1); // Listeden i. dersi siler, C#'taki RemoveAt gibi
+  kaydetVeGoster();
+
+  document.getElementById("bildirim-yazi").textContent = silinenDers.ad + " silindi.";
+  document.getElementById("bildirim").hidden = false;
+
+  // 6 saniye sonra bildirimi kapat. Üst üste silinirse önceki sayaç iptal edilir, süre baştan başlar.
+  clearTimeout(bildirimSayaci);
+  bildirimSayaci = setTimeout(bildirimiKapat, 6000);
+}
+
+// Bildirimdeki "Geri al" butonu. Silinen dersi eski yerine koyar.
+function geriAl() {
+  dersler.splice(silinenSira, 0, silinenDers); // silinenSira'ya ekler, C#'taki Insert gibi
+  bildirimiKapat();
+  kaydetVeGoster();
+}
+
+// Bildirimi gizler. Süre dolunca ders artık geri alınamaz.
+function bildirimiKapat() {
+  clearTimeout(bildirimSayaci);
+  document.getElementById("bildirim").hidden = true;
+  silinenDers = null;
 }
 
 // Sayfa açılınca kartları ekrana çiz.
