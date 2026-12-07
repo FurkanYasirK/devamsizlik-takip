@@ -10,7 +10,10 @@
 - Her ders için gelinmeyen hafta sayısı ve kalan hak
 - Yanlış girişi düzeltmek için + ve − butonları
 - Renkli durum: yeşil (2+ hak), sarı (1 hak), kırmızı (hak bitti veya aşıldı)
-- Ders silme
+- Ders silme ve silinen dersi birkaç saniye içinde "Geri al" ile geri getirme
+- Ders adına göre arama
+- Duruma göre filtreleme (Güvende, Son hak, Hak bitti)
+- Sıralama (eklenme sırası, az hak kalan önce, ders adı A-Z)
 - Veriler localStorage'da saklandığı için sayfa yenilense de kalır
 
 ## Devamsızlık kuralı
@@ -31,5 +34,6 @@ Backend ve üyelik yoktur. Veriler yalnızca kullanılan tarayıcıda durur, ba�
 
 ## Proje süreci
 
-- Yapılan işler ve sonraki fikirler [Issues](../../issues) sayfasında takip edilir.
+- Yapılan işler ve sonraki fikirler [Issues](../../issues) sayfasında etiketlerle (`mvp`, `ozellik`, `iyilestirme`, `fikir`, `dokumantasyon`) takip edilir.
+- Her yeni özellik kendi branch'inde geliştirilip Pull Request ile `main`'e birleştirilir: `ozellik/arama`, `ozellik/filtre-siralama`, `ozellik/geri-al`.
 - Yapay zekâ kullanımı [AI_LOG.md](AI_LOG.md) dosyasında kayıtlıdır.

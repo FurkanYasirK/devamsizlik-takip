@@ -64,3 +64,19 @@
 **Sonraki Adım:** Şu an yeni bir geliştirme planlamıyorum, açık issue'lar ileride ele alınacak.
 
 ---
+
+## Tarih: 07.12.2026
+
+**Amaç:** Hocanın final için istediklerini tamamlamak: en az dört etiketli issue, en az iki branch, arama, filtreleme veya sıralama, yeni bir kullanıcı etkileşimi ve özellikleri ilgili branch üzerinden GitHub'a göndermek.
+
+**AI'a Sorduğum:** Hocanın istek listesini verdim ve "Buna göre kontrol et, eksikleri yapalım." dedim.
+
+**AI Önerisi:** Önce repoyu kontrol etti: 15 issue ve iki boş branch vardı ama arama, filtre/sıralama ve yeni etkileşim yoktu, #15 numaralı issue'nun etiketi de yoktu. Yeni etkileşim için açık duran #9 "Silinen dersi geri alma" issue'sunu önerdi, ben de onu seçtim. AI `ozellik` ve `dokumantasyon` etiketlerini oluşturdu, dört yeni issue açtı (#16 arama, #17 filtreleme, #18 sıralama, #19 dokümantasyon). Her özelliği ayrı branch'te yazdı (`ozellik/arama`, `ozellik/filtre-siralama`, `ozellik/geri-al`), her biri için Pull Request açıp `main`'e birleştirdi. Arama, filtre ve sıralamayı aynı `kaydetVeGoster` fonksiyonunun içinde birlikte çalışacak şekilde yazdı. Silme onay penceresini kaldırıp yerine 6 saniyelik "Geri al" bildirimi koydu. Her adımı tarayıcıda test etti; telefonda sıralama seçeneğinin yazısı kesildiği için yazıyı kısalttı.
+
+**Benim Eylemim:** _(Kendim dolduracağım: siteyi denediğimde neye baktım, neyi değiştirdim.)_
+
+**Ne Öğrendim:** _(Kendim dolduracağım.)_
+
+**Sonraki Adım:** _(Kendim dolduracağım.)_
+
+---
