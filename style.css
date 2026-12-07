@@ -64,7 +64,8 @@ h1 {
   font-weight: 500;
 }
 
-input {
+input,
+select {
   width: 100%;
   height: 44px;
   padding: 0 12px;
@@ -96,10 +97,10 @@ h2 {
   font-weight: 600;
 }
 
-/* Arama kutusu */
+/* Arama ve filtre satırı */
 .arac-cubugu {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 160px;
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -244,7 +245,8 @@ button:active { transform: scale(0.98); }
 
 /* Klavye ile gezenler için görünür odak çizgisi */
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--koyu);
   outline-offset: 2px;
 }

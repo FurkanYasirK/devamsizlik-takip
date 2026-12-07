@@ -34,17 +34,26 @@
     <section aria-labelledby="dersler-baslik">
       <h2 id="dersler-baslik">Derslerim</h2>
 
-      <!-- Arama kutusu. Hiç ders yokken JavaScript bu alanı gizler. -->
+      <!-- Arama ve filtre. Hiç ders yokken JavaScript bu alanı gizler. -->
       <div id="arac-cubugu" class="arac-cubugu">
         <div class="alan">
           <label for="arama">Ara</label>
           <input id="arama" type="search" placeholder="Ders adı yaz" autocomplete="off"
                  oninput="kaydetVeGoster()">
         </div>
+        <div class="alan">
+          <label for="durum-filtresi">Durum</label>
+          <select id="durum-filtresi" onchange="kaydetVeGoster()">
+            <option value="hepsi">Tümü</option>
+            <option value="yesil">Güvende</option>
+            <option value="sari">Son hak</option>
+            <option value="kirmizi">Hak bitti</option>
+          </select>
+        </div>
       </div>
 
       <p id="bos-mesaj" class="bos-mesaj">Henüz ders eklemedin. Yukarıdan ilk dersini ekleyerek başla.</p>
-      <p id="sonuc-yok" class="bos-mesaj" hidden>Aramana uyan ders yok.</p>
+      <p id="sonuc-yok" class="bos-mesaj" hidden>Aramana veya seçtiğin duruma uyan ders yok.</p>
       <ul id="ders-listesi" class="ders-listesi"></ul>
     </section>
 

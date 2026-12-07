@@ -17,13 +17,20 @@ function kaydetVeGoster() {
   // Arama kutusuna yazılanı küçük harfe çevir. "tr" yazınca İ ve I harfleri Türkçeye göre çevrilir.
   const aranan = document.getElementById("arama").value.trim().toLocaleLowerCase("tr");
 
+  // Durum kutusunda seçilen değer: hepsi, yesil, sari veya kirmizi
+  const filtre = document.getElementById("durum-filtresi").value;
+
   const liste = document.getElementById("ders-listesi");
   liste.innerHTML = "";
   let gosterilen = 0;
   for (let i = 0; i < dersler.length; i++) {
     const ad = dersler[i].ad.toLocaleLowerCase("tr");
     // includes, C#'taki Contains gibi: aranan yazı ders adının içinde geçiyor mu?
-    if (ad.includes(aranan)) {
+    const aramayaUyuyor = ad.includes(aranan);
+    // "hepsi" seçiliyse her ders uyar, değilse sadece rengi seçilen durumla aynı olan ders.
+    const filtreyeUyuyor = filtre === "hepsi" || filtre === renkBul(dersler[i]);
+
+    if (aramayaUyuyor && filtreyeUyuyor) {
       liste.appendChild(kartOlustur(i));
       gosterilen++;
     }
@@ -33,8 +40,21 @@ function kaydetVeGoster() {
   document.getElementById("bos-mesaj").hidden = dersler.length > 0;
   document.getElementById("arac-cubugu").hidden = dersler.length === 0;
 
-  // Ders var ama aramaya uyan yoksa "Aramana uyan ders yok" yazısı görünür.
+  // Ders var ama aramaya veya filtreye uyan yoksa "uyan ders yok" yazısı görünür.
   document.getElementById("sonuc-yok").hidden = dersler.length === 0 || gosterilen > 0;
+}
+
+// Dersin kalan hakkına göre rengini bulur.
+// Renk adı, style.css'teki .yesil .sari .kirmizi sınıflarıdır. Filtre de bu adları kullanır.
+function renkBul(ders) {
+  const kalan = ders.hak - ders.gelmedigim;
+  if (kalan >= 2) {
+    return "yesil";
+  } else if (kalan === 1) {
+    return "sari";
+  } else {
+    return "kirmizi";
+  }
 }
 
 // Tek bir dersin kartını hazırlar. i: dersin listedeki sırası
@@ -42,17 +62,13 @@ function kartOlustur(i) {
   const ders = dersler[i];
   const kalan = ders.hak - ders.gelmedigim;
 
-  // Renk adı, style.css'teki .yesil .sari .kirmizi sınıflarıdır.
-  let renk;
+  const renk = renkBul(ders);
   let durum;
-  if (kalan >= 2) {
-    renk = "yesil";
+  if (renk === "yesil") {
     durum = "Güvende";
-  } else if (kalan === 1) {
-    renk = "sari";
+  } else if (renk === "sari") {
     durum = "Son hak";
   } else {
-    renk = "kirmizi";
     durum = "Hak bitti";
   }
 
