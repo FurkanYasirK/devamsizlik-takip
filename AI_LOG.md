@@ -64,3 +64,19 @@
 **Sonraki Adım:** Şu an yeni bir geliştirme planlamıyorum, açık issue'lar ileride ele alınacak.
 
 ---
+
+## Tarih: 17.12.2026
+
+**Amaç:** Hocanın istediği yönetim panelini (Admin Panel) eklemek: dashboard, ders ekleme, listeleme, güncelleme, silme (CRUD) ve verilerin kalıcı olması.
+
+**AI'a Sorduğum:** Hocanın ödev metnini verdim ve "Projeyi biraz detaylandırmak lazım ki hocanın dediklerini yapabilelim." dedim.
+
+**AI Önerisi:** Formda en az 5 alan istendiği için bir derse yeni alanlar eklemeyi önerdi ve seçenek sundu. Ben "ders programı" seçeneğini seçtim: ders kodu, öğretim görevlisi, gün, saat ve derslik eklendi, ID ve eklenme tarihi otomatik veriliyor. Ana sayfadaki ekleme formu ve Sil butonunun panele taşınmasını da seçtim. AI `admin.html`, `admin.css` ve `admin.js` dosyalarını yazdı. İki sayfanın ortak kullandığı okuma, kaydetme, ID verme ve durum fonksiyonlarını `veri.js` dosyasına taşıdı. Daha önce kaydedilmiş derslerin kaybolmaması için bu derslere otomatik ID verdi. Silinen dersin ID'si başka derse tekrar verilmesin diye son ID'yi ayrıca sakladı. Zorunlu alanları JavaScript ile kontrol edip hatayı alanın altına yazdı. Silme onayı için HTML'in `<dialog>` penceresini kullandı. Panel ve site ayrı sekmelerde açıkken değişiklik yenilemeden görünsün diye `storage` olayını dinledi. Ana sayfadaki Sil ve Geri al kaldırıldı, + ve − butonları ile arama, filtre ve sıralama kaldı. Her işlemi tarayıcıda test etti: eski verinin korunması, zorunlu alan uyarıları, ekleme, tabloda arama, düzenleme, onaylı silme, iki sekme arasında güncelleme, boş durumlar. Telefonda tablo sayfası yana taşıyordu, sebebini bulup düzeltti.
+
+**Benim Eylemim:** _(Kendim dolduracağım: paneli denediğimde neye baktım, neyi değiştirdim.)_
+
+**Ne Öğrendim:** _(Kendim dolduracağım.)_
+
+**Sonraki Adım:** _(Kendim dolduracağım.)_
+
+---

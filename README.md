@@ -6,12 +6,23 @@
 
 ## Özellikler
 
-- Ders ekleme (ders adı ve devamsızlık hakkı, varsayılan 4 hafta)
-- Her ders için gelinmeyen hafta sayısı ve kalan hak
-- Yanlış girişi düzeltmek için + ve − butonları
+**Ana sayfa (`index.html`)**
+
+- Ders kartları: ders adı, kodu, günü, saati, dersliği, öğretim görevlisi ve kalan hak
+- Gelinmeyen haftayı işlemek ve yanlış girişi düzeltmek için + ve − butonları
 - Renkli durum: yeşil (2+ hak), sarı (1 hak), kırmızı (hak bitti veya aşıldı)
-- Ders silme
-- Veriler localStorage'da saklandığı için sayfa yenilense de kalır
+- Ders adı, kodu veya hocaya göre arama, duruma göre filtreleme, sıralama
+
+**Yönetim paneli (`admin.html`)**
+
+- Sol tarafta dikey menü ve "Siteye dön" butonu
+- Genel bakış: toplam ders, toplam devamsızlık ve durumlara göre ders sayısı kartları, son eklenen 5 ders
+- Ders ekleme formu: ders adı, ders kodu, öğretim görevlisi, gün, saat, derslik, devamsızlık hakkı, gelmediğim hafta. Zorunlu alanlar boş bırakılırsa altında uyarı çıkar
+- Dersler tablosu: her dersin benzersiz ID'si, tabloda arama, her satırda Düzenle ve Sil
+- Düzenle: dersin bilgileri forma gelir, kaydedilince tablo ve ana sayfa güncellenir
+- Sil: önce onay penceresi açılır, onaylanırsa ders panelden ve ana sayfadan kalkar
+
+Veriler localStorage'da saklandığı için sayfa yenilense de kalır. İki sayfa aynı kaydı kullanır. Panel ve ana sayfa iki ayrı sekmede açıksa panelde yapılan değişiklik ana sayfaya yenilemeden yansır.
 
 ## Devamsızlık kuralı
 
@@ -19,13 +30,13 @@
 
 ## Çalıştırma
 
-Kurulum gerekmez. `index.html` dosyasını tarayıcıda açmak yeterlidir.
+Kurulum gerekmez. `index.html` dosyasını tarayıcıda açmak yeterlidir. Yönetim paneline sağ üstteki "Yönetim paneli" linkinden veya `admin.html` ile girilir.
 
 ## Teknolojiler
 
-- **HTML:** sayfa iskeleti (`index.html`)
-- **CSS:** görünüm (`style.css`)
-- **JavaScript:** hesaplama, butonlar ve veri saklama (`app.js`)
+- **HTML:** ana sayfa (`index.html`) ve yönetim paneli (`admin.html`)
+- **CSS:** ortak görünüm (`style.css`), panele özel düzen (`admin.css`)
+- **JavaScript:** iki sayfanın ortak veri fonksiyonları (`veri.js`), ana sayfa (`app.js`), yönetim paneli (`admin.js`)
 
 Backend ve üyelik yoktur. Veriler yalnızca kullanılan tarayıcıda durur, başka cihazda görünmez.
 
