@@ -188,13 +188,6 @@ a.ana-buton {
   font-size: 1rem;
 }
 
-/* Durum kartlarında sol kenarda ince renkli çizgi */
-.istatistik.yesil,
-.istatistik.sari,
-.istatistik.kirmizi {
-  border-left: 3px solid var(--durum-zemin);
-}
-
 /* ---------- Son eklenen dersler ---------- */
 .son-liste {
   margin: 0;
