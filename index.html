@@ -6,29 +6,16 @@
   <title>Devamsızlık Takip</title>
   <meta name="description" content="Üniversite derslerinde kalan devamsızlık hakkını gösteren basit web uygulaması.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="sayfa">
     <header class="ust">
+      <a class="panel-link" href="admin.html">Yönetim paneli</a>
       <h1>Devamsızlık Takip</h1>
       <p>Her ders için kaç hafta hakkın kaldığını gör, sınırı aşmadan önce fark et.</p>
     </header>
-
-    <!-- Yeni ders ekleme formu -->
-    <form id="ders-formu" class="form" onsubmit="dersEkle(event)">
-      <div class="alan">
-        <label for="ders-adi">Ders adı</label>
-        <input id="ders-adi" type="text" maxlength="60" required pattern=".*\S.*"
-               placeholder="Örn. Web Programlama" autocomplete="off">
-      </div>
-      <div class="alan">
-        <label for="ders-hakki">Hak (hafta)</label>
-        <input id="ders-hakki" type="number" min="1" max="14" value="4" required>
-      </div>
-      <button class="ana-buton" type="submit">Ders ekle</button>
-    </form>
 
     <!-- Ders kartları buraya JavaScript ile eklenir -->
     <section aria-labelledby="dersler-baslik">
@@ -38,12 +25,12 @@
       <div id="arac-cubugu" class="arac-cubugu">
         <div class="alan">
           <label for="arama">Ara</label>
-          <input id="arama" type="search" placeholder="Ders adı yaz" autocomplete="off"
-                 oninput="kaydetVeGoster()">
+          <input id="arama" type="search" placeholder="Ders adı, kodu veya hoca" autocomplete="off"
+                 oninput="goster()">
         </div>
         <div class="alan">
           <label for="durum-filtresi">Durum</label>
-          <select id="durum-filtresi" onchange="kaydetVeGoster()">
+          <select id="durum-filtresi" onchange="goster()">
             <option value="hepsi">Tümü</option>
             <option value="yesil">Güvende</option>
             <option value="sari">Son hak</option>
@@ -52,7 +39,7 @@
         </div>
         <div class="alan">
           <label for="siralama">Sırala</label>
-          <select id="siralama" onchange="kaydetVeGoster()">
+          <select id="siralama" onchange="goster()">
             <option value="eklenme">Eklenme sırası</option>
             <option value="kalan">Az hak kalan</option>
             <option value="ad">Ders adı (A-Z)</option>
@@ -60,26 +47,18 @@
         </div>
       </div>
 
-      <p id="bos-mesaj" class="bos-mesaj">Henüz ders eklemedin. Yukarıdan ilk dersini ekleyerek başla.</p>
+      <p id="bos-mesaj" class="bos-mesaj">Henüz ders yok. Derslerini <a href="admin.html#ekle">yönetim panelinden</a> ekleyebilirsin.</p>
       <p id="sonuc-yok" class="bos-mesaj" hidden>Aramana veya seçtiğin duruma uyan ders yok.</p>
       <ul id="ders-listesi" class="ders-listesi"></ul>
     </section>
 
     <footer class="alt">
-      <p>Varsayılan hak 4 haftadır: %70 devam zorunluluğu olan 14 haftalık derste 14 × 0,30 = 4,2, yani 4 hafta gelmeme hakkın var. Okulunun kuralı farklıysa hakkı ona göre gir.</p>
+      <p>Varsayılan hak 4 haftadır: %70 devam zorunluluğu olan 14 haftalık derste 14 × 0,30 = 4,2, yani 4 hafta gelmeme hakkın var. Okulunun kuralı farklıysa yönetim panelinden hakkı ona göre değiştir.</p>
       <p>Veriler yalnızca bu tarayıcıda saklanır, başka cihazda görünmez.</p>
     </footer>
   </main>
 
-  <!-- Ders silinince altta birkaç saniye görünen bildirim.
-       role="status" sayesinde ekran okuyucu "... silindi" yazısını sesli okur. -->
-  <div role="status">
-    <div id="bildirim" class="bildirim" hidden>
-      <span id="bildirim-yazi"></span>
-      <button class="geri-al-buton" type="button" onclick="geriAl()">Geri al</button>
-    </div>
-  </div>
-
+  <script src="veri.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

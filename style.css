@@ -9,6 +9,7 @@
   --koyu: #111111;
 
   --govde-font: "Geist", "Helvetica Neue", "Segoe UI", sans-serif;
+  --mono-font: "Geist Mono", Consolas, monospace;
   --baslik-font: "Newsreader", Georgia, serif;
 }
 
@@ -42,21 +43,38 @@ h1 {
   line-height: 1.1;
 }
 
+.ust {
+  position: relative;
+  margin-bottom: 56px;
+}
+
 .ust p {
   margin: 0;
   color: var(--ikincil);
   font-size: 1.05rem;
 }
 
-/* Ders ekleme formu */
-.form {
-  display: grid;
-  grid-template-columns: 1fr 120px auto;
-  gap: 12px;
-  align-items: end;
-  margin: 40px 0 56px;
+/* Sağ üstteki "Yönetim paneli" linki */
+.panel-link {
+  position: absolute;
+  top: -56px;
+  right: 0;
+  padding: 8px 0;
+  color: var(--ikincil);
+  font-size: 0.875rem;
+  text-underline-offset: 3px;
 }
 
+.panel-link:hover { color: var(--koyu); }
+
+a:focus-visible {
+  outline: 2px solid var(--koyu);
+  outline-offset: 2px;
+}
+
+.bos-mesaj a { color: var(--koyu); }
+
+/* Form alanları: arama kutusu ve yönetim panelindeki form */
 .alan label {
   display: block;
   margin-bottom: 4px;
@@ -145,6 +163,22 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+/* "BİL201 · Pazartesi 09:00 · D-104" satırı */
+.ders-bilgi {
+  margin: 2px 0 0;
+  color: var(--ikincil);
+  font-family: var(--mono-font);
+  font-size: 0.8rem;
+}
+
+.hoca {
+  margin: -8px 0 16px;
+  color: var(--ikincil);
+  font-size: 0.875rem;
+}
+
+.hoca:empty { display: none; }
+
 /* Durum etiketi: rengi karta eklenen yesil/sari/kirmizi sınıfından gelir */
 .durum {
   flex-shrink: 0;
@@ -228,19 +262,6 @@ h2 {
 
 .kucuk-buton:hover { background: #F7F6F3; }
 
-.sil-buton {
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  background: none;
-  color: var(--ikincil);
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.sil-buton:hover { color: #9F2F2D; }
-
 button:active { transform: scale(0.98); }
 
 /* Klavye ile gezenler için görünür odak çizgisi */
@@ -250,45 +271,6 @@ select:focus-visible {
   outline: 2px solid var(--koyu);
   outline-offset: 2px;
 }
-
-/* Silme sonrası "Geri al" bildirimi: ekranın altında ortada sabit durur */
-.bildirim {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: max-content;
-  max-width: calc(100% - 32px);
-  padding: 4px 4px 4px 16px;
-  border-radius: 8px;
-  background: var(--koyu);
-  color: #FFFFFF;
-  font-size: 0.875rem;
-  overflow-wrap: anywhere;
-}
-
-.geri-al-buton {
-  flex-shrink: 0;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: #FFFFFF;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.geri-al-buton:hover { background: #333333; }
-
-/* Koyu zeminde odak çizgisi beyaz olsun */
-.geri-al-buton:focus-visible { outline-color: #FFFFFF; }
 
 /* Alt bilgi */
 .alt {
@@ -301,11 +283,8 @@ select:focus-visible {
 
 .alt p { margin: 0 0 8px; }
 
-/* Telefonda form alt alta dizilir */
+/* Telefonda arama satırı alt alta dizilir */
 @media (max-width: 560px) {
-  .form { grid-template-columns: 1fr 1fr; }
-  .form .alan:first-child { grid-column: 1 / -1; }
-
   .arac-cubugu { grid-template-columns: 1fr 1fr; }
   .arac-cubugu .alan:first-child { grid-column: 1 / -1; }
 }
