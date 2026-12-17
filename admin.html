@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yönetim Paneli · Devamsızlık Takip</title>
+  <meta name="description" content="Devamsızlık Takip uygulamasındaki derslerin eklendiği, düzenlendiği ve silindiği yönetim paneli.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="panel">
+
+    <!-- Sol taraftaki dikey menü -->
+    <aside class="yan-menu">
+      <div class="marka">
+        <p class="marka-ad">Devamsızlık Takip</p>
+        <p class="marka-alt">Yönetim paneli</p>
+      </div>
+
+      <nav aria-label="Yönetim menüsü">
+        <ul class="menu">
+          <li><a class="menu-link" href="#genel">Genel bakış</a></li>
+          <li><a class="menu-link" href="#dersler">Dersler <span id="menu-sayi" class="menu-sayi">0</span></a></li>
+          <li><a class="menu-link" href="#ekle">Yeni ders</a></li>
+        </ul>
+      </nav>
+
+      <a class="siteye-don" href="index.html">← Siteye dön</a>
+    </aside>
+
+    <main class="panel-icerik">
+
+      <!-- 1. Genel bakış (Dashboard). Menüde seçilen bölüm görünür, diğerleri JavaScript ile gizlenir. -->
+      <section id="genel" class="gorunum" aria-labelledby="genel-baslik">
+        <header class="gorunum-ust">
+          <h1 id="genel-baslik">Genel bakış</h1>
+          <a class="ana-buton" href="#ekle">Yeni ders</a>
+        </header>
+
+        <div class="istatistikler">
+          <div class="istatistik genis">
+            <p class="ist-etiket">Toplam ders</p>
+            <p id="ist-toplam" class="ist-sayi">0</p>
+          </div>
+          <div class="istatistik genis">
+            <p class="ist-etiket">Toplam devamsızlık</p>
+            <p class="ist-sayi"><span id="ist-devamsizlik">0</span> <span class="ist-birim">hafta</span></p>
+          </div>
+          <div class="istatistik yesil">
+            <p class="ist-etiket">Güvende</p>
+            <p id="ist-yesil" class="ist-sayi">0</p>
+          </div>
+          <div class="istatistik sari">
+            <p class="ist-etiket">Son hak</p>
+            <p id="ist-sari" class="ist-sayi">0</p>
+          </div>
+          <div class="istatistik kirmizi">
+            <p class="ist-etiket">Hak bitti</p>
+            <p id="ist-kirmizi" class="ist-sayi">0</p>
+          </div>
+        </div>
+
+        <h2>Son eklenen dersler</h2>
+        <ul id="son-eklenenler" class="son-liste"></ul>
+        <p id="son-bos" class="bos-mesaj">Henüz ders eklenmedi. <a href="#ekle">İlk dersi ekle</a>.</p>
+      </section>
+
+      <!-- 2. Dersler tablosu -->
+      <section id="dersler" class="gorunum" aria-labelledby="dersler-baslik" hidden>
+        <header class="gorunum-ust">
+          <h1 id="dersler-baslik">Dersler</h1>
+          <a class="ana-buton" href="#ekle">Yeni ders</a>
+        </header>
+
+        <!-- Ekleme, güncelleme ve silmeden sonra "... eklendi" gibi kısa mesaj.
+             role="status" sayesinde ekran okuyucu mesajı sesli okur. -->
+        <p id="islem-mesaji" class="islem-mesaji" role="status"></p>
+
+        <div class="alan tablo-arama">
+          <label for="tablo-arama">Tabloda ara</label>
+          <input id="tablo-arama" type="search" placeholder="Ders adı, kod, hoca, gün veya derslik"
+                 autocomplete="off" oninput="tabloyuGoster()">
+        </div>
+
+        <div class="tablo-kutu">
+          <table class="tablo">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Ders adı</th>
+                <th scope="col">Kod</th>
+                <th scope="col">Öğretim görevlisi</th>
+                <th scope="col">Gün ve saat</th>
+                <th scope="col">Derslik</th>
+                <th scope="col">Devamsızlık</th>
+                <th scope="col">Durum</th>
+                <th scope="col"><span class="gizli">İşlemler</span></th>
+              </tr>
+            </thead>
+            <tbody id="tablo-govde"></tbody>
+          </table>
+        </div>
+
+        <p id="tablo-bos" class="bos-mesaj">Henüz ders yok. <a href="#ekle">İlk dersi ekle</a>.</p>
+        <p id="tablo-sonuc-yok" class="bos-mesaj" hidden>Aramana uyan ders yok.</p>
+      </section>
+
+      <!-- 3. Ders ekleme ve düzenleme formu. Aynı form iki iş için kullanılır. -->
+      <section id="ekle" class="gorunum" aria-labelledby="form-baslik" hidden>
+        <header class="gorunum-ust">
+          <h1 id="form-baslik">Yeni ders</h1>
+        </header>
+
+        <!-- novalidate: tarayıcının kendi uyarıları yerine zorunlu alanları JavaScript ile kontrol ediyoruz -->
+        <form id="ders-formu" class="panel-form" novalidate onsubmit="formuKaydet(event)">
+          <p class="form-not"><span class="zorunlu" aria-hidden="true">*</span> işaretli alanlar zorunludur.</p>
+
+          <div class="alan genis-alan">
+            <label for="f-ad">Ders adı <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input id="f-ad" type="text" maxlength="60" placeholder="Örn. Web Programlama"
+                   autocomplete="off" aria-describedby="hata-ad">
+            <p id="hata-ad" class="hata"></p>
+          </div>
+
+          <div class="alan">
+            <label for="f-kod">Ders kodu <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input id="f-kod" type="text" maxlength="12" placeholder="Örn. BİL201"
+                   autocomplete="off" aria-describedby="hata-kod">
+            <p id="hata-kod" class="hata"></p>
+          </div>
+
+          <div class="alan">
+            <label for="f-hoca">Öğretim görevlisi <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input id="f-hoca" type="text" maxlength="60" placeholder="Örn. Öğr. Gör. Ayşe Kaya"
+                   autocomplete="off" aria-describedby="hata-hoca">
+            <p id="hata-hoca" class="hata"></p>
+          </div>
+
+          <div class="alan">
+            <label for="f-gun">Gün <span class="zorunlu" aria-hidden="true">*</span></label>
+            <select id="f-gun" aria-describedby="hata-gun">
+              <option value="">Seç</option>
+              <option>Pazartesi</option>
+              <option>Salı</option>
+              <option>Çarşamba</option>
+              <option>Perşembe</option>
+              <option>Cuma</option>
+              <option>Cumartesi</option>
+            </select>
+            <p id="hata-gun" class="hata"></p>
+          </div>
+
+          <div class="alan">
+            <label for="f-saat">Başlangıç saati <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input id="f-saat" type="time" aria-describedby="hata-saat">
+            <p id="hata-saat" class="hata"></p>
+          </div>
+
+          <div class="alan">
+            <label for="f-derslik">Derslik</label>
+            <input id="f-derslik" type="text" maxlength="20" placeholder="Örn. D-104" autocomplete="off">
+          </div>
+
+          <div class="alan">
+            <label for="f-hak">Devamsızlık hakkı (hafta) <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input id="f-hak" type="number" min="1" max="14" value="4" aria-describedby="hata-hak">
+            <p id="hata-hak" class="hata"></p>
+          </div>
+
+          <div class="alan">
+            <label for="f-gelmedigim">Gelmediğim hafta <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input id="f-gelmedigim" type="number" min="0" max="14" value="0" aria-describedby="hata-gelmedigim">
+            <p id="hata-gelmedigim" class="hata"></p>
+          </div>
+
+          <div class="form-butonlar">
+            <button id="kaydet-buton" class="ana-buton" type="submit">Dersi ekle</button>
+            <a class="ikinci-buton" href="#dersler">Vazgeç</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Silme onayı penceresi. showModal() ile açılınca sayfanın geri kalanı tıklanamaz, Esc ile kapanır. -->
+  <dialog id="silme-onayi" class="onay-penceresi" aria-labelledby="onay-baslik">
+    <h2 id="onay-baslik">Ders silinsin mi?</h2>
+    <p id="onay-yazi"></p>
+    <div class="onay-butonlar">
+      <button class="ikinci-buton" type="button" onclick="silmeyiIptalEt()">Vazgeç</button>
+      <button class="sil-onay-buton" type="button" onclick="silmeyiOnayla()">Sil</button>
+    </div>
+  </dialog>
+
+  <script src="veri.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
