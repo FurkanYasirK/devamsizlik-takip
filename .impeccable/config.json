@@ -14,6 +14,21 @@
         "value": "geist mono",
         "createdAt": "2026-12-17T18:11:03.459Z",
         "reason": "Claude decided: project base skill is minimalist-ui, whose typography section specifies Geist Mono for meta-data; same reason as the existing geist ignore"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-17T19:01:57.265Z",
+        "reason": "user confirmed: 2026-12-17 asked explicitly to use Inter; recorded as brand commitment in PRODUCT.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "admin.html"
+        ],
+        "createdAt": "2026-12-17T19:01:57.525Z",
+        "reason": "Claude decided: .tablo-kutu wraps a table flush to its border by design; every th/td carries 10-12px padding, verified in screenshots"
       }
     ]
   }
