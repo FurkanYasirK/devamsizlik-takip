@@ -8,6 +8,12 @@
         "value": "geist",
         "createdAt": "2026-11-05T17:24:13.306Z",
         "reason": "Claude decided: project base skill is minimalist-ui, whose typography section specifies Geist Sans; design is minimalist per AI_LOG.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-17T18:11:03.459Z",
+        "reason": "Claude decided: project base skill is minimalist-ui, whose typography section specifies Geist Mono for meta-data; same reason as the existing geist ignore"
       }
     ]
   }
