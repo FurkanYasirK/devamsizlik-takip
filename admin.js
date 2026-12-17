@@ -1,6 +1,6 @@
 // Devamsızlık Takip: yönetim paneli
 // Dersler burada eklenir (Create), listelenir (Read), güncellenir (Update) ve silinir (Delete).
-// Ortak fonksiyonlar (dersleriOku, dersleriKaydet, yeniId, renkBul, durumYazisi) veri.js dosyasındadır.
+// Ortak fonksiyonlar (dersleriOku, dersleriKaydet, yeniId, renkBul, noYaz ...) veri.js dosyasındadır.
 // Ana sayfa da aynı kaydı okuduğu için burada yapılan her değişiklik siteye de yansır.
 
 // Dersleri tutan liste. Sayfa açılınca kayıtlı dersler okunur.
@@ -9,8 +9,8 @@ let dersler = dersleriOku();
 // Düzenlenen dersin ID'si. Yeni ders eklenirken null olur.
 let duzenlenenId = null;
 
-// Silinmek üzere seçilen dersin ID'si. Onay penceresi açıkken dolu olur.
-let silinecekId = null;
+// Onay penceresinde "evet" denirse çalışacak fonksiyon (silme veya örnek veri yükleme).
+let onaylaninca = null;
 
 
 // ---------- Ortak yardımcılar ----------
@@ -25,7 +25,7 @@ function dersBul(id) {
   return null;
 }
 
-// Listeyi kaydeder ve paneldeki her şeyi (istatistik, son eklenenler, tablo) yeniden çizer.
+// Listeyi kaydeder ve paneldeki her şeyi (istatistik, listeler, tablo) yeniden çizer.
 function kaydetVeGoster() {
   dersleriKaydet(dersler);
   hepsiniGoster();
@@ -34,6 +34,7 @@ function kaydetVeGoster() {
 function hepsiniGoster() {
   istatistikleriGoster();
   sonEklenenleriGoster();
+  riskliDersleriGoster();
   tabloyuGoster();
   document.getElementById("menu-sayi").textContent = dersler.length;
 }
@@ -63,6 +64,27 @@ function durumEtiketi(ders) {
   etiket.className = "durum " + renk;
   etiket.textContent = durumYazisi(renk);
   return etiket;
+}
+
+// Küçük delik sırası: kullanılan haklar delinmiş, kalanlar dolu, aşan haftalar kırmızı çarpı.
+function kucukDelikler(ders) {
+  const kutu = document.createElement("span");
+  kutu.className = "delikler kucuk " + renkBul(ders);
+  kutu.setAttribute("role", "img");
+  kutu.setAttribute("aria-label", ders.hak + " haktan " + ders.gelmedigim + " tanesi kullanıldı");
+
+  const toplam = Math.max(ders.hak, ders.gelmedigim);
+  for (let k = 0; k < toplam; k++) {
+    const delik = document.createElement("i");
+    delik.className = "delik";
+    if (k >= ders.hak) {
+      delik.className += " asim";
+    } else if (k < ders.gelmedigim) {
+      delik.className += " delinmis";
+    }
+    kutu.appendChild(delik);
+  }
+  return kutu;
 }
 
 
@@ -129,9 +151,11 @@ function istatistikleriGoster() {
   let sari = 0;
   let kirmizi = 0;
   let toplamDevamsizlik = 0;
+  let toplamKalan = 0;
 
   for (let i = 0; i < dersler.length; i++) {
-    const renk = renkBul(dersler[i]);
+    const ders = dersler[i];
+    const renk = renkBul(ders);
     if (renk === "yesil") {
       yesil++;
     } else if (renk === "sari") {
@@ -139,14 +163,41 @@ function istatistikleriGoster() {
     } else {
       kirmizi++;
     }
-    toplamDevamsizlik += dersler[i].gelmedigim;
+    toplamDevamsizlik += ders.gelmedigim;
+    toplamKalan += Math.max(ders.hak - ders.gelmedigim, 0); // Aşılan hak eksi sayılmaz
   }
 
   document.getElementById("ist-toplam").textContent = dersler.length;
   document.getElementById("ist-devamsizlik").textContent = toplamDevamsizlik;
+  document.getElementById("ist-kalan").textContent = toplamKalan;
   document.getElementById("ist-yesil").textContent = yesil;
   document.getElementById("ist-sari").textContent = sari;
   document.getElementById("ist-kirmizi").textContent = kirmizi;
+
+  // Dağılım çubuğu: her renk, ders sayısına oranla yer kaplar (flex-grow).
+  document.getElementById("parca-yesil").style.flexGrow = yesil;
+  document.getElementById("parca-sari").style.flexGrow = sari;
+  document.getElementById("parca-kirmizi").style.flexGrow = kirmizi;
+  document.getElementById("dagilim-cubugu").hidden = dersler.length === 0;
+  document.getElementById("dagilim-cubugu").setAttribute("aria-label",
+    yesil + " ders güvende, " + sari + " ders son hakta, " + kirmizi + " dersin hakkı bitti");
+}
+
+// Genel bakıştaki listelerin bir satırı: ders adı (düzenleme linki), bilgi yazısı, sağda içerik.
+function listeSatiri(ders, bilgi, sag) {
+  const satir = document.createElement("li");
+  satir.className = "liste-satir";
+  satir.innerHTML = `
+    <span class="liste-no">${noYaz(ders.id)}</span>
+    <div class="liste-ders">
+      <a class="liste-ad" href="#duzenle-${ders.id}"></a>
+      <span class="liste-bilgi"></span>
+    </div>
+  `;
+  satir.querySelector(".liste-ad").textContent = ders.ad;
+  satir.querySelector(".liste-bilgi").textContent = bilgi;
+  satir.appendChild(sag);
+  return satir;
 }
 
 // En son eklenen 5 dersi listeler.
@@ -157,29 +208,39 @@ function sonEklenenleriGoster() {
     // Tarihler "2026-12-17T..." şeklinde yazı. b ile a karşılaştırılınca en yeni öne gelir.
     return b.eklenme.localeCompare(a.eklenme);
   });
-  const son5 = sirali.slice(0, 5);
 
   const liste = document.getElementById("son-eklenenler");
   liste.innerHTML = "";
-  for (let i = 0; i < son5.length; i++) {
-    const ders = son5[i];
-    const satir = document.createElement("li");
-    satir.className = "son-satir";
-    satir.innerHTML = `
-      <div class="son-ders">
-        <a class="son-ad" href="#duzenle-${ders.id}"></a>
-        <span class="son-bilgi"></span>
-      </div>
-      <span class="son-tarih"></span>
-    `;
-    satir.querySelector(".son-ad").textContent = ders.ad;
-    satir.querySelector(".son-bilgi").textContent = "#" + ders.id + " · " + (ders.kod || "Kod yok");
-    satir.querySelector(".son-tarih").textContent = tarihYaz(ders.eklenme);
-    satir.appendChild(durumEtiketi(ders));
-    liste.appendChild(satir);
+  for (let i = 0; i < sirali.length && i < 5; i++) {
+    const ders = sirali[i];
+    const tarih = document.createElement("span");
+    tarih.className = "liste-tarih";
+    tarih.textContent = tarihYaz(ders.eklenme);
+    liste.appendChild(listeSatiri(ders, ders.kod || "Kod yok", tarih));
   }
 
   document.getElementById("son-bos").hidden = dersler.length > 0;
+}
+
+// Kalan hakkı en az olan 5 dersi listeler.
+function riskliDersleriGoster() {
+  const sirali = dersler.slice();
+  sirali.sort(function (a, b) {
+    return (a.hak - a.gelmedigim) - (b.hak - b.gelmedigim);
+  });
+
+  const liste = document.getElementById("riskli-dersler");
+  liste.innerHTML = "";
+  for (let i = 0; i < sirali.length && i < 5; i++) {
+    const ders = sirali[i];
+    const sag = document.createElement("div");
+    sag.className = "liste-sag";
+    sag.appendChild(kucukDelikler(ders));
+    sag.appendChild(durumEtiketi(ders));
+    liste.appendChild(listeSatiri(ders, ders.gelmedigim + " / " + ders.hak + " hafta gelmedim", sag));
+  }
+
+  document.getElementById("riskli-bos").hidden = dersler.length > 0;
 }
 
 
@@ -195,20 +256,33 @@ function tabloyuGoster() {
     const ders = dersler[i];
 
     // Satırdaki bütün bilgiler tek yazıda birleştirilir, arama bu yazının içinde yapılır.
-    const yazi = ("#" + ders.id + " " + ders.ad + " " + ders.kod + " " + ders.hoca + " " +
+    const yazi = (noYaz(ders.id) + " " + ders.ad + " " + ders.kod + " " + ders.hoca + " " +
                   ders.gun + " " + ders.saat + " " + ders.derslik).toLocaleLowerCase("tr");
     if (!yazi.includes(aranan)) {
       continue; // Aramaya uymuyorsa bu dersi atla, sonrakine geç
     }
 
     const satir = document.createElement("tr");
-    hucreEkle(satir, "#" + ders.id).className = "id-hucre";
+    hucreEkle(satir, noYaz(ders.id)).className = "id-hucre";
     hucreEkle(satir, ders.ad).className = "ad-hucre";
-    hucreEkle(satir, ders.kod);
+    hucreEkle(satir, ders.kod).className = "kisa-hucre";
     hucreEkle(satir, ders.hoca);
-    hucreEkle(satir, (ders.gun + " " + ders.saat).trim());
+    // Gün kısaltılarak yazılır ("Pzt 09:00"), tablo daha az yer kaplar.
+    let gunSaat = "";
+    if (ders.gun !== "") {
+      gunSaat = KISA_GUNLER[GUNLER.indexOf(ders.gun)] + " " + ders.saat;
+    }
+    hucreEkle(satir, gunSaat).className = "kisa-hucre";
     hucreEkle(satir, ders.derslik);
-    hucreEkle(satir, ders.gelmedigim + " / " + ders.hak + " hafta");
+
+    // Devamsızlık: küçük delikler ve "3 / 4"
+    const devamsizlik = hucreEkle(satir, "");
+    devamsizlik.className = "devamsizlik-hucre";
+    devamsizlik.appendChild(kucukDelikler(ders));
+    const sayi = document.createElement("span");
+    sayi.textContent = ders.gelmedigim + " / " + ders.hak;
+    devamsizlik.appendChild(sayi);
+
     hucreEkle(satir, "").appendChild(durumEtiketi(ders));
 
     // Düzenle ve Sil butonları. ID bir sayı olduğu için onclick içine güvenle yazılabilir.
@@ -255,7 +329,7 @@ function formuDoldur(ders) {
   document.getElementById("f-derslik").value = ders.derslik;
   document.getElementById("f-hak").value = ders.hak;
   document.getElementById("f-gelmedigim").value = ders.gelmedigim;
-  document.getElementById("form-baslik").textContent = "Dersi düzenle (#" + ders.id + ")";
+  document.getElementById("form-baslik").textContent = "Dersi düzenle · " + noYaz(ders.id);
   document.getElementById("kaydet-buton").textContent = "Değişiklikleri kaydet";
 }
 
@@ -343,13 +417,14 @@ function formuKaydet(olay) {
 
   let mesaj;
   if (duzenlenenId === null) {
-    // Yeni ders (Create): ID ve eklenme tarihi otomatik verilir.
+    // Yeni ders (Create): ID, eklenme tarihi ve boş geçmiş otomatik verilir.
     bilgiler.id = yeniId(dersler);
     bilgiler.eklenme = new Date().toISOString();
+    bilgiler.gecmis = [];
     dersler.push(bilgiler);
-    mesaj = bilgiler.ad + " eklendi.";
+    mesaj = bilgiler.ad + " eklendi (" + noYaz(bilgiler.id) + ").";
   } else {
-    // Güncelleme (Update): ID ve eklenme tarihi aynı kalır, diğer alanlar değişir.
+    // Güncelleme (Update): ID, eklenme tarihi ve geçmiş aynı kalır, diğer alanlar değişir.
     const ders = dersBul(duzenlenenId);
     ders.ad = bilgiler.ad;
     ders.kod = bilgiler.kod;
@@ -359,6 +434,10 @@ function formuKaydet(olay) {
     ders.derslik = bilgiler.derslik;
     ders.hak = bilgiler.hak;
     ders.gelmedigim = bilgiler.gelmedigim;
+    // Gelmediğim sayı azaltıldıysa geçmişteki fazla tarihler sondan silinir.
+    while (ders.gecmis.length > ders.gelmedigim) {
+      ders.gecmis.pop();
+    }
     mesaj = ders.ad + " güncellendi.";
   }
 
@@ -373,35 +452,80 @@ function formuKaydet(olay) {
 }
 
 
+// ---------- Onay penceresi ----------
+
+// Onay penceresini açar. islem: "Evet"e basılırsa çalışacak fonksiyon.
+function onayIste(baslik, yazi, butonYazisi, islem) {
+  document.getElementById("onay-baslik").textContent = baslik;
+  document.getElementById("onay-yazi").textContent = yazi;
+  document.getElementById("onay-buton").textContent = butonYazisi;
+  onaylaninca = islem;
+  document.getElementById("onay-penceresi").showModal();
+}
+
+function onayiKapat() {
+  onaylaninca = null;
+  document.getElementById("onay-penceresi").close();
+}
+
+// Penceredeki kırmızı buton: bekleyen işlemi çalıştırır.
+function onayla() {
+  const islem = onaylaninca;
+  onayiKapat();
+  islem();
+}
+
+
 // ---------- Silme (Delete) ----------
 
 // Sil butonu: önce onay penceresini açar, ders hemen silinmez.
 function silmeyiSor(id) {
   const ders = dersBul(id);
-  silinecekId = id;
-  document.getElementById("onay-yazi").textContent =
-    "#" + ders.id + " " + ders.ad + " hem panelden hem siteden kaldırılacak. Bu işlem geri alınamaz.";
-  document.getElementById("silme-onayi").showModal();
+  onayIste(
+    "Ders silinsin mi?",
+    noYaz(ders.id) + " " + ders.ad + " hem panelden hem siteden kaldırılacak. Bu işlem geri alınamaz.",
+    "Sil",
+    function () {
+      dersiSil(id);
+    }
+  );
 }
 
-function silmeyiIptalEt() {
-  silinecekId = null;
-  document.getElementById("silme-onayi").close();
-}
-
-// Penceredeki "Sil" butonu: dersi listeden çıkarır ve kaydeder.
-function silmeyiOnayla() {
-  const ders = dersBul(silinecekId);
+// Onaylanınca dersi listeden çıkarır ve kaydeder.
+function dersiSil(id) {
+  const ders = dersBul(id);
 
   // filter, şartı sağlayanlardan yeni bir liste yapar: silinecek ders dışındaki bütün dersler.
   dersler = dersler.filter(function (d) {
-    return d.id !== silinecekId;
+    return d.id !== id;
   });
 
-  silinecekId = null;
-  document.getElementById("silme-onayi").close();
   kaydetVeGoster();
   document.getElementById("islem-mesaji").textContent = ders.ad + " silindi.";
+}
+
+
+// ---------- Örnek veri ----------
+
+// "Örnek veri yükle" butonu. Kayıtlı ders varsa önce onay sorulur, çünkü onlar silinecek.
+function ornekVeriSor() {
+  if (dersler.length === 0) {
+    ornekVeriYukle();
+    return;
+  }
+  onayIste(
+    "Örnek veriler yüklensin mi?",
+    "Kayıtlı " + dersler.length + " ders silinecek, yerine 7 örnek ders gelecek. Bu işlem geri alınamaz.",
+    "Örnekleri yükle",
+    ornekVeriYukle
+  );
+}
+
+function ornekVeriYukle() {
+  dersler = ornekDersleriYukle();
+  hepsiniGoster();
+  location.hash = "#dersler";
+  document.getElementById("islem-mesaji").textContent = "7 örnek ders yüklendi.";
 }
 
 
