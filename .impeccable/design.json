@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T22:15:00+03:00",
+  "title": "Design System: Devamsızlık Takip",
+  "extensions": {
+    "colorMeta": {
+      "lacivert": { "role": "primary", "displayName": "Kurum Laciverti", "canonical": "#1F2A5A", "tonalRamp": ["#141B39", "#222E63", "#30418C", "#3F55B6", "#6376C9", "#8D9BD8", "#BBC3E7", "#ECEEF8"] },
+      "lacivert-acik": { "role": "primary", "displayName": "Açık Lacivert (hover)", "canonical": "#2C3A75" },
+      "bant": { "role": "primary", "displayName": "Bant Laciverti", "canonical": "#1F2A5A" },
+      "bant-yazi": { "role": "neutral", "displayName": "Bant Yazısı", "canonical": "#FFFFFF" },
+      "bant-ikincil": { "role": "neutral", "displayName": "Bant İkincil Yazısı", "canonical": "#B9C2E6" },
+      "odak": { "role": "primary", "displayName": "Odak Mavisi", "canonical": "#3D5BD9", "tonalRamp": ["#0D1640", "#16276F", "#1F379E", "#2848CD", "#506BDD", "#7F93E6", "#B2BEF0", "#EAEDFB"] },
+      "yesil": { "role": "secondary", "displayName": "Güvende Yeşili", "canonical": "#1E7B4A", "tonalRamp": ["#0F3E25", "#1A6B40", "#25985B", "#30C576", "#57D693", "#84E1B0", "#B5EDD0", "#EBFAF2"] },
+      "yesil-zemin": { "role": "secondary", "displayName": "Güvende Zemini", "canonical": "#E3F1E9" },
+      "sari": { "role": "secondary", "displayName": "Son Hak Amberi", "canonical": "#9A6200", "tonalRamp": ["#4D3100", "#855400", "#BD7800", "#F59C00", "#FFB32E", "#FFC766", "#FFDEA3", "#FFF6E5"] },
+      "sari-zemin": { "role": "secondary", "displayName": "Son Hak Zemini", "canonical": "#FBF0D9" },
+      "kirmizi": { "role": "secondary", "displayName": "Hak Bitti Kırmızısı", "canonical": "#B42F25", "tonalRamp": ["#3F110D", "#6E1D17", "#9D2920", "#CB352A", "#DB5B52", "#E58780", "#EFB7B3", "#FBEBEA"] },
+      "kirmizi-zemin": { "role": "secondary", "displayName": "Hak Bitti Zemini", "canonical": "#FBE5E2" },
+      "zemin": { "role": "neutral", "displayName": "Soğuk Zemin", "canonical": "#EEF0F4", "tonalRamp": ["#1E242E", "#343E51", "#4A5873", "#607295", "#808FAD", "#A2ADC3", "#C7CEDB", "#F0F1F5"] },
+      "yuzey": { "role": "neutral", "displayName": "Kart Stoğu", "canonical": "#FFFFFF" },
+      "yuzey-2": { "role": "neutral", "displayName": "İkinci Yüzey", "canonical": "#F6F7FA" },
+      "cizgi": { "role": "neutral", "displayName": "Çizgi", "canonical": "#DDE1EA", "tonalRamp": ["#1D232F", "#333C52", "#485675", "#5D6F97", "#7E8DAF", "#A0ACC5", "#C6CDDC", "#EFF1F5"] },
+      "cizgi-koyu": { "role": "neutral", "displayName": "Koyu Çizgi", "canonical": "#C5CBD9" },
+      "metin": { "role": "neutral", "displayName": "Metin", "canonical": "#1A1F36", "tonalRamp": ["#191E34", "#2B335A", "#3D497F", "#505FA5", "#727FBB", "#98A1CD", "#C1C7E1", "#EEEFF7"] },
+      "ikincil": { "role": "neutral", "displayName": "İkincil Metin", "canonical": "#535B7A", "tonalRamp": ["#1F222E", "#363B4F", "#4C5470", "#636D92", "#838BAA", "#A4AAC1", "#C8CCDA", "#F0F1F5"] },
+      "delik-kenar": { "role": "neutral", "displayName": "Delik Kenarı", "canonical": "#848DA8" },
+      "koyu-zemin": { "role": "neutral", "displayName": "Gece Laciverti Zemin (koyu tema --zemin)", "canonical": "#0D1230" },
+      "koyu-yuzey": { "role": "neutral", "displayName": "Koyu Kart Stoğu (koyu tema --yuzey)", "canonical": "#161E44" },
+      "koyu-yuzey-2": { "role": "neutral", "displayName": "Koyu İkinci Yüzey (koyu tema --yuzey-2)", "canonical": "#1B2450" },
+      "koyu-cizgi": { "role": "neutral", "displayName": "Koyu Tema Çizgisi (koyu tema --cizgi)", "canonical": "#2A3566" },
+      "koyu-metin": { "role": "neutral", "displayName": "Koyu Tema Metni (koyu tema --metin)", "canonical": "#E8EBF7" },
+      "koyu-ikincil": { "role": "neutral", "displayName": "Koyu Tema İkincil Metni (koyu tema --ikincil)", "canonical": "#A5AED3" },
+      "koyu-bant": { "role": "primary", "displayName": "Koyu Tema Bandı (koyu tema --bant)", "canonical": "#2B3884" },
+      "koyu-odak": { "role": "primary", "displayName": "Koyu Tema Odak (koyu tema --odak)", "canonical": "#9DB0FF" },
+      "koyu-yesil": { "role": "secondary", "displayName": "Koyu Tema Güvende (koyu tema --yesil)", "canonical": "#5FD39B" },
+      "koyu-sari": { "role": "secondary", "displayName": "Koyu Tema Son Hak (koyu tema --sari)", "canonical": "#F0BE5C" },
+      "koyu-kirmizi": { "role": "secondary", "displayName": "Koyu Tema Hak Bitti (koyu tema --kirmizi)", "canonical": "#FF8A7E" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Sadece hiç ders yokken açılan karşılama başlığı." },
+      "numeral": { "displayName": "Numeral", "purpose": "Kartta kalan hak sayısı (durum renginde); istatistik ve özet sayıları aynı karakterde daha küçük." },
+      "headline": { "displayName": "Headline", "purpose": "Panel görünüm başlığı." },
+      "title": { "displayName": "Title", "purpose": "Ders adı ve bölüm başlıkları." },
+      "body": { "displayName": "Body", "purpose": "Genel metin; tablo rakamları açık." },
+      "body-small": { "displayName": "Body small", "purpose": "Hoca, tarih, derslik ve liste bilgisi; ikincil metin renginde." },
+      "button": { "displayName": "Button", "purpose": "Bütün butonlar." },
+      "label": { "displayName": "Label", "purpose": "Büyük harf aralıklı veri etiketi: kart bandı, tablo başlığı, alan adı, durum." }
+    },
+    "shadows": [
+      { "name": "golge", "value": "0 1px 2px rgba(20, 25, 60, 0.06), 0 6px 16px -8px rgba(20, 25, 60, 0.12)", "purpose": "Bütün kart ve kutularda durağan hafif gölge. Koyu tema: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -8px rgba(0,0,0,0.5)." },
+      { "name": "delik-golge", "value": "inset 0 2px 3px rgba(15, 20, 50, 0.28)", "purpose": "Delinmiş deliğin içe gömük oyuğu. Koyu tema: inset 0 2px 4px rgba(0,0,0,0.6)." },
+      { "name": "pencere", "value": "0 24px 48px -12px rgba(10, 14, 40, 0.45)", "purpose": "Sadece onay penceresi." }
+    ],
+    "motion": [
+      { "name": "renk-gecisi", "value": "160ms ease-out", "purpose": "Buton, menü linki ve program kutusu renk geçişleri." },
+      { "name": "ok-donus", "value": "200ms ease-out", "purpose": "Devamsızlık geçmişi okunun dönüşü." },
+      { "name": "delin", "value": "520ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "+ basılınca yeni deliğin delinmesi; prefers-reduced-motion'da kapanır." },
+      { "name": "basma", "value": "translateY(1px)", "purpose": "Buton :active." }
+    ],
+    "breakpoints": [
+      { "name": "telefon-panel", "value": "560px" },
+      { "name": "telefon", "value": "600px" },
+      { "name": "panel-menu-ustte", "value": "860px" },
+      { "name": "panel-istatistik", "value": "1100px" },
+      { "name": "panel-genis", "value": "1400px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ana Buton",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sayfadaki ana iş: kaydet, yeni ders, örnek derslerle dene.",
+      "html": "<button class=\"ds-ana-buton\" type=\"button\">Yeni ders</button>",
+      "css": ".ds-ana-buton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--lacivert, #1F2A5A); color: #FFFFFF; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease-out; } .ds-ana-buton:hover { background: var(--lacivert-acik, #2C3A75); } .ds-ana-buton:focus-visible { outline: 2px solid var(--odak, #3D5BD9); outline-offset: 2px; } .ds-ana-buton:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "İkinci Buton",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Yan işler: örnek veri yükle, vazgeç, ilk dersimi ekle.",
+      "html": "<button class=\"ds-ikinci-buton\" type=\"button\">Örnek veri yükle</button>",
+      "css": ".ds-ikinci-buton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--cizgi-koyu, #C5CBD9); border-radius: 8px; background: var(--yuzey, #FFFFFF); color: var(--metin, #1A1F36); font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; } .ds-ikinci-buton:hover { background: var(--yuzey-2, #F6F7FA); border-color: var(--ikincil, #535B7A); } .ds-ikinci-buton:focus-visible { outline: 2px solid var(--odak, #3D5BD9); outline-offset: 2px; } .ds-ikinci-buton:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Tehlike Butonu",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Sadece onay penceresindeki kesin silme.",
+      "html": "<button class=\"ds-tehlike\" type=\"button\">Sil</button>",
+      "css": ".ds-tehlike { min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #B42F25; color: #FFFFFF; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; } .ds-tehlike:hover { background: #962419; } .ds-tehlike:focus-visible { outline: 2px solid var(--odak, #3D5BD9); outline-offset: 2px; }"
+    },
+    {
+      "name": "Form Alanı",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Büyük harf etiketli 44 px alan; hatada kırmızı kenar ve zemin.",
+      "html": "<div class=\"ds-alan\"><label for=\"ds-ad\">Ders adı <span class=\"ds-zorunlu\">*</span></label><input id=\"ds-ad\" placeholder=\"Örn. Web Programlama\"></div>",
+      "css": ".ds-alan { font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-alan label { display: block; margin-bottom: 6px; color: var(--ikincil, #535B7A); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; } .ds-zorunlu { color: var(--kirmizi, #B42F25); } .ds-alan input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--cizgi-koyu, #C5CBD9); border-radius: 8px; background: var(--yuzey, #FFFFFF); color: var(--metin, #1A1F36); font: inherit; font-size: 0.9375rem; } .ds-alan input:hover { border-color: var(--ikincil, #535B7A); } .ds-alan input:focus-visible { outline: 2px solid var(--odak, #3D5BD9); outline-offset: 2px; } .ds-alan input[aria-invalid='true'] { border-color: var(--kirmizi, #B42F25); background: var(--kirmizi-zemin, #FBE5E2); }"
+    },
+    {
+      "name": "Panel Menüsü",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Lacivert sol menü; açık bölüm beyaz kart gibi öne çıkar.",
+      "html": "<nav class=\"ds-menu\"><a class=\"ds-menu-link\" aria-current=\"page\" href=\"#\">Genel bakış</a><a class=\"ds-menu-link\" href=\"#\">Dersler <span class=\"ds-menu-sayi\">7</span></a><a class=\"ds-menu-link\" href=\"#\">Yeni ders</a></nav>",
+      "css": ".ds-menu { display: flex; flex-direction: column; gap: 2px; width: 248px; padding: 24px 14px; background: var(--lacivert, #1F2A5A); font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-menu-link { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: #E3E7F8; font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 160ms ease-out; } .ds-menu-link:hover { background: var(--lacivert-acik, #2C3A75); color: #FFFFFF; } .ds-menu-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; } .ds-menu-link[aria-current='page'] { background: #FFFFFF; color: #1F2A5A; font-weight: 700; } .ds-menu-sayi { min-width: 26px; padding: 1px 7px; border-radius: 6px; background: rgba(255,255,255,0.14); font-size: 0.8125rem; font-weight: 700; text-align: center; } .ds-menu-link[aria-current='page'] .ds-menu-sayi { background: #E6E9F4; }"
+    },
+    {
+      "name": "Durum Etiketi",
+      "kind": "chip",
+      "refersTo": "status-tag-safe",
+      "description": "Dersin hak durumu; renk sadece durum anlatır.",
+      "html": "<span class=\"ds-durum ds-yesil\">Güvende</span> <span class=\"ds-durum ds-sari\">Son hak</span> <span class=\"ds-durum ds-kirmizi\">Hak bitti</span>",
+      "css": ".ds-durum { display: inline-block; padding: 3px 10px; border-radius: 6px; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; } .ds-yesil { background: var(--yesil-zemin, #E3F1E9); color: var(--yesil, #1E7B4A); } .ds-sari { background: var(--sari-zemin, #FBF0D9); color: var(--sari, #9A6200); } .ds-kirmizi { background: var(--kirmizi-zemin, #FBE5E2); color: var(--kirmizi, #B42F25); }"
+    },
+    {
+      "name": "Delik Sırası",
+      "kind": "custom",
+      "refersTo": "punch-hole",
+      "description": "İmza bileşen: her devamsızlık hakkı bir delik; kullanılan hak delinir, aşım kırmızı çarpılı halka.",
+      "html": "<span class=\"ds-delikler\" role=\"img\" aria-label=\"4 haktan 3'ü kullanıldı, 1 hafta aşım\"><span class=\"ds-delik ds-delinmis\"></span><span class=\"ds-delik ds-delinmis\"></span><span class=\"ds-delik ds-delinmis\"></span><span class=\"ds-delik\"></span><span class=\"ds-delik ds-asim\"></span></span>",
+      "css": ".ds-delikler { --durum: var(--sari, #9A6200); display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-delik { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--durum); } .ds-delinmis { background: var(--zemin, #EEF0F4); box-shadow: inset 0 2px 3px rgba(15,20,50,0.28), 0 0 0 1px var(--delik-kenar, #848DA8); } .ds-asim { background: transparent; border: 2px solid var(--kirmizi, #B42F25); } .ds-asim::before, .ds-asim::after { content: ''; position: absolute; top: 50%; left: 50%; width: 60%; height: 2px; background: var(--kirmizi, #B42F25); border-radius: 1px; transform: translate(-50%, -50%) rotate(45deg); } .ds-asim::after { transform: translate(-50%, -50%) rotate(-45deg); }"
+    },
+    {
+      "name": "Kampüs Kartı",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Ders kartı: lacivert bant, ad ve hoca, büyük kalan hak, delik sırası ve − / + sayaç.",
+      "html": "<article class=\"ds-kart\"><div class=\"ds-bant\"><span>BİL201 · PZT 09:00 · D-104</span><span class=\"ds-no\">No. 001</span></div><div class=\"ds-govde\"><div><h3 class=\"ds-ad\">Web Programlama</h3><p class=\"ds-hoca\">Dr. Öğr. Üyesi Mehmet Yılmaz</p></div><p class=\"ds-kalan\"><span class=\"ds-kalan-sayi\">1</span><span class=\"ds-kalan-yazi\">hafta hakkın kaldı</span></p></div><div class=\"ds-alt\"><span class=\"ds-delikler\"><span class=\"ds-d ds-x\"></span><span class=\"ds-d ds-x\"></span><span class=\"ds-d ds-x\"></span><span class=\"ds-d\"></span></span><span class=\"ds-sayac\"><button class=\"ds-kucuk\" aria-label=\"Son devamsızlığı sil\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/></svg></button><button class=\"ds-kucuk\" aria-label=\"Bugün için devamsızlık ekle\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></button></span></div></article>",
+      "css": ".ds-kart { --durum: var(--sari, #9A6200); display: flex; flex-direction: column; max-width: 380px; border: 1px solid var(--cizgi, #DDE1EA); border-radius: 14px; background: var(--yuzey, #FFFFFF); color: var(--metin, #1A1F36); box-shadow: 0 1px 2px rgba(20,25,60,0.06), 0 6px 16px -8px rgba(20,25,60,0.12); overflow: hidden; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-feature-settings: 'tnum', 'cv11'; } .ds-bant { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; background: var(--bant, #1F2A5A); color: var(--bant-yazi, #FFFFFF); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-no { color: var(--bant-ikincil, #B9C2E6); } .ds-govde { display: flex; justify-content: space-between; gap: 16px; padding: 16px 16px 12px; } .ds-ad { margin: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; } .ds-hoca { margin: 4px 0 0; color: var(--ikincil, #535B7A); font-size: 0.875rem; } .ds-kalan { display: flex; flex-direction: column; align-items: flex-end; margin: 0; } .ds-kalan-sayi { color: var(--durum); font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; } .ds-kalan-yazi { margin-top: 4px; color: var(--ikincil, #535B7A); font-size: 0.8125rem; } .ds-alt { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; } .ds-delikler { display: inline-flex; gap: 8px; } .ds-d { width: 22px; height: 22px; border-radius: 50%; background: var(--durum); } .ds-x { background: var(--zemin, #EEF0F4); box-shadow: inset 0 2px 3px rgba(15,20,50,0.28), 0 0 0 1px var(--delik-kenar, #848DA8); } .ds-sayac { display: flex; gap: 8px; } .ds-kucuk { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--cizgi-koyu, #C5CBD9); border-radius: 10px; background: var(--yuzey, #FFFFFF); color: var(--metin, #1A1F36); cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; } .ds-kucuk:hover { background: var(--yuzey-2, #F6F7FA); border-color: var(--ikincil, #535B7A); } .ds-kucuk:focus-visible { outline: 2px solid var(--odak, #3D5BD9); outline-offset: 2px; } .ds-kucuk:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "İstatistik Kartı",
+      "kind": "card",
+      "refersTo": "card-band",
+      "description": "Panel genel bakış kartı: etiket lacivert bantta, sayı kart stoğunda.",
+      "html": "<div class=\"ds-ist\"><p class=\"ds-ist-etiket\">Toplam devamsızlık</p><p class=\"ds-ist-sayi\">14 <span class=\"ds-ist-birim\">hafta</span></p></div>",
+      "css": ".ds-ist { max-width: 240px; padding: 0 0 18px; border: 1px solid var(--cizgi, #DDE1EA); border-radius: 14px; background: var(--yuzey, #FFFFFF); color: var(--metin, #1A1F36); box-shadow: 0 1px 2px rgba(20,25,60,0.06), 0 6px 16px -8px rgba(20,25,60,0.12); overflow: hidden; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-feature-settings: 'tnum', 'cv11'; } .ds-ist-etiket { margin: 0; padding: 9px 20px; background: var(--bant, #1F2A5A); color: var(--bant-yazi, #FFFFFF); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-ist-sayi { margin: 16px 20px 0; font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; } .ds-ist-birim { color: var(--ikincil, #535B7A); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Kampüs Kartı",
+    "overview": "Her ders, öğrenci kimlik kartı ile yemekhane delgi kartının karışımı bir karttır. Kartın üstünde lacivert bir bant (ders kodu, gün-saat, derslik ve \"No. 005\" katalog numarası), gövdesinde ders adı, hoca ve büyük yazılmış kalan hak, altında ise devamsızlık hakları kadar delik vardır. Her gelmediğin hafta bir delik delinir; delik dolu renkten zemin rengine döner. Bütün sistem bu tek nesneden türer: panelin istatistik kartları, liste kartları, tablo başlığı ve onay penceresi de aynı lacivert bantla başlar.\n\nRenk iki işe ayrılmıştır. Lacivert kurum rengidir ve sadece kabukta (ana sayfa üst çubuğu, panel sol menüsü) ve bantlarda bulunur. Yeşil, amber ve kırmızı ise yalnızca durum anlatır: hak duruyor, son hak, hak bitti. Zemin soğuk açık gri, kart stoğu beyazdır; koyu temada zemin gece laciverti, kart koyu lacivert-gri, bant bir ton açık lacivert olur.\n\nYoğunluk orta-yüksektir: telefonda ders arasında bir bakışta okunacak kadar sıkı, ama 44 px dokunma alanlarından taviz vermeyen bir düzen. Tek yazı ailesi Inter'dir ve bütün rakamlar tablo rakamı olarak hizalı durur.",
+    "keyCharacteristics": [
+      "Lacivert bantlı, 14 px köşeli, beyaz stoklu kartlar",
+      "Devamsızlık hakkı = delik sırası; delme animasyonu tek imza hareketi",
+      "Renk sadece durum için; lacivert sadece kabuk ve bant için",
+      "Tek yüz Inter, tablo rakamları, büyük harf aralıklı küçük etiketler",
+      "Açık ve koyu tema aynı rol adlarıyla (`data-tema=\"koyu\"`)"
+    ],
+    "rules": [
+      { "name": "The Lacivert Kabuk Rule", "body": "Lacivert sadece kabukta (üst çubuk, sol menü), bantlarda ve ana butonda görünür. İçerik alanında lacivert yüzey açılmaz.", "section": "colors" },
+      { "name": "The Renk Durumdur Rule", "body": "Yeşil, amber ve kırmızı yalnızca bir dersin hak durumunu (ve kırmızı için silme/hata) anlatır. Süs veya kategori rengi olarak kullanılmaz.", "section": "colors" },
+      { "name": "The Aynı Rol İki Tema Rule", "body": "Koyu tema yeni bileşen getirmez; aynı değişken adları `[data-tema=\"koyu\"]` içinde yeniden tanımlanır.", "section": "colors" },
+      { "name": "The Tablo Rakamı Rule", "body": "Sayı gösteren her yer tablo rakamıyla yazılır; kalan hak her zaman kartın en büyük yazısıdır.", "section": "typography" },
+      { "name": "The Kimlik Kartı Etiketi Rule", "body": "Büyük harfli aralıklı etiket yalnızca veri taşır: alan adı, bant bilgisi, sütun adı, durum. Bir başlığın üstüne süs etiketi olarak konmaz.", "section": "typography" },
+      { "name": "The Tek Kat Rule", "body": "Kart hover'da yükselmez; etkileşim renk değişimiyle (`--yuzey-2`, durum zemini) gösterilir. Gölge yalnızca delik ve pencere için farklılaşır.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** her yeni kutuyu kampüs kartı gibi kur: 14 px köşe, 1 px `--cizgi`, `--golge`, üstte büyük harf etiketli lacivert bant.",
+      "**Do** durumu `.yesil` / `.sari` / `.kirmizi` sınıfıyla ver ve bileşende `--durum` / `--durum-zemin` oku.",
+      "**Do** devamsızlık hakkını her yerde delik sırasıyla göster; ayrı bir gösterim icat etme.",
+      "**Do** her dersin yanında \"No. 001\" biçimli katalog numarasını taşı.",
+      "**Do** bütün renkleri değişkenden al ki koyu tema kendiliğinden çalışsın.",
+      "**Do** dokunma alanlarını en az 44 px tut (tablo içi yazı butonları 40 px).",
+      "**Do** ikonları tek çizgi kalınlıklı (2 px) satır içi SVG olarak, `currentColor` ile çiz."
+    ],
+    "donts": [
+      "**Don't** Inter dışında bir yazı ailesi ekleme.",
+      "**Don't** durum renklerini süs, kategori veya marka rengi olarak kullanma.",
+      "**Don't** devamsızlığı yüzde ilerleme çubuğuyla gösterme; hak delik sayısıdır.",
+      "**Don't** içerik alanında büyük lacivert yüzeyler aç; lacivert kabuğa ve banda aittir.",
+      "**Don't** kartlara hover'da yükselme gölgesi veya sert kaydırılmış gölge verme.",
+      "**Don't** başlıkların üstüne büyük harfli süs etiketi koyma; büyük harf etiket sadece veri taşır."
+    ]
+  }
+}

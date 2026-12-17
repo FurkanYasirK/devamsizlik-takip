@@ -80,3 +80,19 @@
 **Sonraki Adım:** _(Kendim dolduracağım.)_
 
 ---
+
+## Tarih: 17.12.2026 (yeni tasarım)
+
+**Amaç:** Siteyi Inter fontuyla yeniden tasarlamak, sade durmaması için yeni özellikler eklemek ve hocanın yönetim paneli listesini eksiksiz korumak.
+
+**AI'a Sorduğum:** "Inter fontunu kullan, sitenin tasarımını değiştir, özellik ekleyebilirsen iyi olur, sade durmasın. Hocanın istediği her şeyi eksiksiz yapmalıyız." dedim.
+
+**AI Önerisi:** Önceki tasarım kuralı (minimalist-ui) Inter'i yasakladığı için tasarım skill'i olarak impeccable'ı önerdi, ben de onu seçtim. Eklenecek özellikler için de seçenek sundu. Ben haftalık ders programını, devamsızlık geçmişini (#8) ve koyu temayı seçtim. Dersleri tek tek eklememek için örnek veri istedim. AI önce ürün bilgisini PRODUCT.md dosyasına yazdı. Sonra birkaç görsel yön çıkardı, ben "Kampüs Kartı" yönünü seçtim: her ders bir öğrenci kartı gibi görünüyor ve devamsızlık hakkı kartın altındaki deliklerle gösteriliyor. Her gelmediğim haftada bir delik deliniyor. Ana sayfaya "Bugün" bölümü ve haftalık program eklendi. Kartın altına tarihli devamsızlık geçmişi eklendi. Açık/koyu tema `tema.js` dosyasıyla yapıldı. Örnek dersler `veri.js` dosyasına eklendi. Panelde genel bakışa kalan toplam hak, durum dağılımı çubuğu ve sınıra en yakın dersler listesi geldi. Silme onayı penceresi örnek veri yüklerken de kullanılıyor. Tablo dizüstü ekranda taşınca Sil butonu görünmüyordu. AI işlem sütununu sağa sabitleyerek düzeltti. Her şeyi açık ve koyu temada, bilgisayar ve telefon genişliğinde tarayıcıda test etti, hocanın listesini madde madde yeniden denedi.
+
+**Benim Eylemim:** _(Kendim dolduracağım: yeni tasarımı denediğimde neye baktım, neyi değiştirdim.)_
+
+**Ne Öğrendim:** _(Kendim dolduracağım.)_
+
+**Sonraki Adım:** _(Kendim dolduracağım.)_
+
+---

@@ -6,17 +6,21 @@
   <title>Yönetim Paneli · Devamsızlık Takip</title>
   <meta name="description" content="Devamsızlık Takip uygulamasındaki derslerin eklendiği, düzenlendiği ve silindiği yönetim paneli.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
+  <!-- Tema dosyası defer olmadan yüklenir: sayfa çizilmeden önce açık/koyu tema seçilsin -->
+  <script src="tema.js"></script>
 </head>
 <body>
   <div class="panel">
 
-    <!-- Sol taraftaki dikey menü -->
+    <!-- Sol taraftaki dikey menü (lacivert) -->
     <aside class="yan-menu">
-      <div class="marka">
-        <p class="marka-ad">Devamsızlık Takip</p>
+      <div class="marka-blok">
+        <a class="marka" href="admin.html">Devamsızlık Takip</a>
         <p class="marka-alt">Yönetim paneli</p>
       </div>
 
@@ -28,7 +32,16 @@
         </ul>
       </nav>
 
-      <a class="siteye-don" href="index.html">← Siteye dön</a>
+      <div class="menu-alt">
+        <button id="tema-buton" class="ikon-buton" type="button" onclick="temaDegistir()" aria-label="Temayı değiştir">
+          <svg class="ikon ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="ikon gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="siteye-don" href="index.html">
+          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Siteye dön
+        </a>
+      </div>
     </aside>
 
     <main class="panel-icerik">
@@ -37,35 +50,56 @@
       <section id="genel" class="gorunum" aria-labelledby="genel-baslik">
         <header class="gorunum-ust">
           <h1 id="genel-baslik">Genel bakış</h1>
-          <a class="ana-buton" href="#ekle">Yeni ders</a>
+          <div class="buton-satiri">
+            <button class="ikinci-buton" type="button" onclick="ornekVeriSor()">Örnek veri yükle</button>
+            <a class="ana-buton" href="#ekle">Yeni ders</a>
+          </div>
         </header>
 
+        <!-- İstatistik kartları. Sayılar JavaScript ile her değişiklikte yeniden hesaplanır. -->
         <div class="istatistikler">
-          <div class="istatistik genis">
+          <div class="istatistik">
             <p class="ist-etiket">Toplam ders</p>
             <p id="ist-toplam" class="ist-sayi">0</p>
           </div>
-          <div class="istatistik genis">
+          <div class="istatistik">
             <p class="ist-etiket">Toplam devamsızlık</p>
             <p class="ist-sayi"><span id="ist-devamsizlik">0</span> <span class="ist-birim">hafta</span></p>
           </div>
-          <div class="istatistik yesil">
-            <p class="ist-etiket">Güvende</p>
-            <p id="ist-yesil" class="ist-sayi">0</p>
+          <div class="istatistik">
+            <p class="ist-etiket">Kalan toplam hak</p>
+            <p class="ist-sayi"><span id="ist-kalan">0</span> <span class="ist-birim">hafta</span></p>
           </div>
-          <div class="istatistik sari">
-            <p class="ist-etiket">Son hak</p>
-            <p id="ist-sari" class="ist-sayi">0</p>
-          </div>
-          <div class="istatistik kirmizi">
-            <p class="ist-etiket">Hak bitti</p>
-            <p id="ist-kirmizi" class="ist-sayi">0</p>
+
+          <!-- Durum dağılımı: kaç ders güvende, son hakta, hakkı bitmiş -->
+          <div class="istatistik dagilim">
+            <p class="ist-etiket">Durum dağılımı</p>
+            <div id="dagilim-cubugu" class="dagilim-cubugu" role="img" aria-label="Durum dağılımı">
+              <span class="parca yesil" id="parca-yesil"></span>
+              <span class="parca sari" id="parca-sari"></span>
+              <span class="parca kirmizi" id="parca-kirmizi"></span>
+            </div>
+            <ul class="dagilim-aciklama">
+              <li class="yesil"><i class="nokta"></i>Güvende <b id="ist-yesil">0</b></li>
+              <li class="sari"><i class="nokta"></i>Son hak <b id="ist-sari">0</b></li>
+              <li class="kirmizi"><i class="nokta"></i>Hak bitti <b id="ist-kirmizi">0</b></li>
+            </ul>
           </div>
         </div>
 
-        <h2>Son eklenen dersler</h2>
-        <ul id="son-eklenenler" class="son-liste"></ul>
-        <p id="son-bos" class="bos-mesaj">Henüz ders eklenmedi. <a href="#ekle">İlk dersi ekle</a>.</p>
+        <!-- İki liste de kart gibi: üstte lacivert bant, altında satırlar -->
+        <div class="iki-sutun">
+          <div class="liste-kart">
+            <h2 class="liste-bant">Son eklenen dersler</h2>
+            <ul id="son-eklenenler" class="satir-listesi"></ul>
+            <p id="son-bos" class="liste-bos">Henüz ders eklenmedi. <a href="#ekle">İlk dersi ekle</a> ya da örnek veri yükle.</p>
+          </div>
+          <div class="liste-kart">
+            <h2 class="liste-bant">Sınıra en yakın dersler</h2>
+            <ul id="riskli-dersler" class="satir-listesi"></ul>
+            <p id="riskli-bos" class="liste-bos">Ders eklenince burada görünür.</p>
+          </div>
+        </div>
       </section>
 
       <!-- 2. Dersler tablosu -->
@@ -185,13 +219,14 @@
     </main>
   </div>
 
-  <!-- Silme onayı penceresi. showModal() ile açılınca sayfanın geri kalanı tıklanamaz, Esc ile kapanır. -->
-  <dialog id="silme-onayi" class="onay-penceresi" aria-labelledby="onay-baslik">
-    <h2 id="onay-baslik">Ders silinsin mi?</h2>
+  <!-- Onay penceresi: silme ve örnek veri yükleme için kullanılır.
+       showModal() ile açılınca sayfanın geri kalanı tıklanamaz, Esc ile kapanır. -->
+  <dialog id="onay-penceresi" class="onay-penceresi" aria-labelledby="onay-baslik">
+    <h2 id="onay-baslik"></h2>
     <p id="onay-yazi"></p>
     <div class="onay-butonlar">
-      <button class="ikinci-buton" type="button" onclick="silmeyiIptalEt()">Vazgeç</button>
-      <button class="sil-onay-buton" type="button" onclick="silmeyiOnayla()">Sil</button>
+      <button class="ikinci-buton" type="button" onclick="onayiKapat()">Vazgeç</button>
+      <button id="onay-buton" class="tehlike-buton" type="button" onclick="onayla()"></button>
     </div>
   </dialog>
 
