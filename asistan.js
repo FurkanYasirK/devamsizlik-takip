@@ -3,7 +3,16 @@
 // Kalan hakları yapay zekâ değil bu dosya hesaplar. Model sadece hazır bilgiyi yorumlar.
 // dersler listesi app.js dosyasından, GUNLER ve bugununGunu veri.js dosyasından gelir.
 
-const ASISTAN_ADRESI = "https://devamsizlik-asistani.furkanyasir68.workers.dev";
+// Asistana giden yollar. Bazı mobil hatlar workers.dev adresini açmıyor,
+// o zaman ikinci yol kullanılır: Google Apps Script soruyu aynı sunucuya iletir (google-yedek.gs).
+// bekleme: cevap için en fazla kaç milisaniye beklenir
+const YOLLAR = [
+  { adres: "https://devamsizlik-asistani.furkanyasir68.workers.dev", bekleme: 15000 },
+  { adres: "https://script.google.com/macros/s/AKfycbxM_ijicYPxtmrYUcDXbDM8bFw-7TPwvNDRbzxB2i2LW3GIBYlF-jca4lM5xSwOKwT2/exec", bekleme: 40000 },
+];
+
+// Çalışan yolun sırası. Birinci yol açılmazsa sonraki sorular doğrudan ikinciden gider.
+let calisanYol = 0;
 
 // Bu sayfadaki konuşma: { kim: "ogrenci" veya "asistan", yazi: "..." }. Sayfa yenilenince silinir.
 const sohbet = [];
@@ -111,7 +120,29 @@ function dugmeleriKapat(kapali) {
   }
 }
 
-// Soruyu sunucuya gönderir, cevabı bekler ve ekrana yazar.
+// Bilgiyi sunucuya gönderir, cevabı döndürür. Bir yol açılmazsa sıradakini dener.
+async function sunucuyaSor(bilgi) {
+  for (let i = calisanYol; i < YOLLAR.length; i++) {
+    try {
+      const yanit = await fetch(YOLLAR[i].adres, {
+        method: "POST",
+        // text/plain: tarayıcı önceden izin sorgusu (CORS) göndermez, Google bu sorguyu desteklemiyor
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(bilgi),
+        signal: AbortSignal.timeout(YOLLAR[i].bekleme),
+      });
+      const veri = await yanit.json();
+      calisanYol = i;
+      return veri;
+    } catch (hata) {
+      console.log((i + 1) + ". yol açılmadı:", hata.message);
+    }
+  }
+  calisanYol = 0; // Hiçbiri açılmadı, bir sonraki soruda baştan dene
+  return { hata: "Asistana ulaşılamadı. İnternetini kontrol edip tekrar dene." };
+}
+
+// Soruyu gönderir, cevabı bekler ve ekrana yazar.
 // async/await C#'takiyle aynı mantık: cevap gelene kadar bekler ama sayfa donmaz.
 async function asistanaSor(soru) {
   mesajEkle("ogrenci", soru);
@@ -119,24 +150,14 @@ async function asistanaSor(soru) {
   cevapKutusu.classList.add("bekliyor");
   dugmeleriKapat(true);
 
-  let hataYazisi = "Asistana ulaşılamadı. İnternetini kontrol edip tekrar dene.";
-  try {
-    const yanit = await fetch(ASISTAN_ADRESI, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ soru: soru, dersler: dersleriYaziyaCevir(), sohbet: sohbet }),
-      signal: AbortSignal.timeout(40000), // 40 saniyede cevap gelmezse vazgeç
-    });
-    const veri = await yanit.json();
-    if (!yanit.ok) {
-      hataYazisi = veri.hata; // Sunucunun yazdığı açıklama
-      throw new Error(veri.hata);
-    }
-    cevapKutusu.textContent = veri.cevap.replaceAll("**", "");
+  const veri = await sunucuyaSor({ soru: soru, dersler: dersleriYaziyaCevir(), sohbet: sohbet });
+  if (veri.cevap) {
+    const cevap = veri.cevap.replaceAll("**", "");
+    cevapKutusu.textContent = cevap;
     sohbet.push({ kim: "ogrenci", yazi: soru });
-    sohbet.push({ kim: "asistan", yazi: veri.cevap });
-  } catch (hata) {
-    cevapKutusu.textContent = hataYazisi;
+    sohbet.push({ kim: "asistan", yazi: cevap });
+  } else {
+    cevapKutusu.textContent = veri.hata || "Asistan cevap veremedi. Tekrar dene.";
     cevapKutusu.classList.add("hatali");
   }
 
