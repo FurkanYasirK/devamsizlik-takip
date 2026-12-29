@@ -315,6 +315,9 @@ Net ve sakin; dolgu yalnızca ana işte.
 ### Delik sırası (imza bileşen)
 Her devamsızlık hakkı bir delik: 22 px daire (küçük sürüm 12 px, 5 px aralık; normal 8 px aralık). Dolu delik durum renginde; delinmiş delik zemin renginde, içe gömük gölge ve 1 px delik kenarı halkasıyla; hakkı aşan her devamsızlık için şeffaf, 2 px kırmızı halkalı ve kırmızı çarpılı delik eklenir. + basılınca yeni delik 520 ms `cubic-bezier(0.22, 1, 0.36, 1)` ile delinir (küçülür, durum zemini halkası yayılır, oyuğa döner). Hareket azaltma tercihinde animasyon ve geçişler kapanır. Ekran okuyucuya `role="img"` ve açıklayıcı `aria-label` ile okunur. Ana sayfa kartında, "Bugün" satırında, panel listelerinde ve tablonun devamsızlık sütununda aynı bileşen kullanılır.
 
+### Asistan sohbeti
+Ders kartıyla aynı kabuk: lacivert bant, 14 px köşe, kart stoğu. Öğrencinin sorusu sağda çerçeveli ve 600 ağırlıkta, asistanın cevabı solda ikinci yüzeyde (`--yuzey-2`), mesaj köşesi 12 px. Hata mesajı kırmızı durum renklerini kullanır. Hazır sorular küçük ikinci butondur (44 px yükseklik), "Sor" ana butondur.
+
 ### Haftalık program
 Her gün 12 px köşeli bir sütun; başlık satırı çizgiyle ayrılır. Bugünün sütunu lacivert kenar ve lacivert başlık bandı alır. Ders kutuları ikinci yüzey zeminde, 8 px köşe; saat yanında 8 px durum noktası; hover'da durum zeminine döner.
 
