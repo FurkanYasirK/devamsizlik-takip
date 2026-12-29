@@ -35,6 +35,7 @@ function hepsiniGoster() {
   // Hiç ders yoksa karşılama görünür, geri kalan içerik gizlenir.
   const bos = dersler.length === 0;
   document.getElementById("ilk-acilis").hidden = !bos;
+  document.getElementById("bugun").hidden = bos;
   document.getElementById("icerik").hidden = bos;
   document.getElementById("ozet").hidden = bos;
 

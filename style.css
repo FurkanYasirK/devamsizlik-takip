@@ -482,6 +482,54 @@ input:hover, select:hover { border-color: var(--ikincil); }
   font-weight: 700;
 }
 
+/* Yapay zekâ asistanı: ders kartıyla aynı görünüm, üstte lacivert bant */
+.asistan-kart {
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  background: var(--yuzey);
+  box-shadow: var(--golge);
+  overflow: hidden;
+}
+
+.asistan-govde { padding: 16px; }
+.asistan-tanitim { margin: 0 0 12px; }
+
+.sohbet-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.mesaj {
+  max-width: min(68ch, 88%);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  white-space: pre-line; /* Cevaptaki satır sonları korunur */
+  overflow-wrap: anywhere;
+}
+
+/* Öğrencinin sorusu sağda çerçeveli, asistanın cevabı solda açık zeminde */
+.mesaj.ogrenci { align-self: flex-end; border: 1px solid var(--cizgi-koyu); font-weight: 600; }
+.mesaj.asistan { align-self: flex-start; background: var(--yuzey-2); }
+.mesaj.bekliyor { color: var(--ikincil); }
+.mesaj.hatali { background: var(--kirmizi-zemin); color: var(--kirmizi); }
+
+.hazir-sorular { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.hazir-sorular .ikinci-buton { min-height: 44px; }
+
+.soru-formu { display: flex; gap: 8px; }
+.soru-formu input { flex: 1; min-width: 0; }
+
+#asistan button:disabled { opacity: 0.55; cursor: default; }
+
+.asistan-not { max-width: 72ch; margin: 12px 0 0; color: var(--ikincil); font-size: 0.8125rem; }
+
 /* Haftalık program: her gün bir sütun. Telefonda yana kayar. */
 .program {
   position: relative;

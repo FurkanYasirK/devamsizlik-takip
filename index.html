@@ -52,21 +52,48 @@
       </div>
     </section>
 
-    <div id="icerik">
-      <!-- 1. Bugünün dersleri: ders arasında hızlıca "gelmedim" işaretlemek için -->
-      <section class="bolum" aria-labelledby="bugun-baslik">
-        <h2 id="bugun-baslik">Bugün</h2>
-        <ul id="bugun-listesi" class="bugun-listesi"></ul>
-        <p id="bugun-bos" class="bos-mesaj kucuk" hidden>Bugün dersin yok.</p>
-      </section>
+    <!-- 1. Bugünün dersleri: ders arasında hızlıca "gelmedim" işaretlemek için -->
+    <section id="bugun" class="bolum" aria-labelledby="bugun-baslik">
+      <h2 id="bugun-baslik">Bugün</h2>
+      <ul id="bugun-listesi" class="bugun-listesi"></ul>
+      <p id="bugun-bos" class="bos-mesaj kucuk" hidden>Bugün dersin yok.</p>
+    </section>
 
-      <!-- 2. Haftalık ders programı: günler sütun sütun -->
+    <!-- 2. Yapay zekâ asistanı (asistan.js). Hiç ders yokken de görünür. -->
+    <section id="asistan" class="bolum" aria-labelledby="asistan-baslik">
+      <h2 id="asistan-baslik">Asistana sor</h2>
+      <div class="asistan-kart">
+        <div class="kart-bant">
+          <span>Devamsızlık Asistanı</span>
+          <span class="bant-no">Yapay zekâ</span>
+        </div>
+        <div class="asistan-govde">
+          <p class="asistan-tanitim">Derslerine bakıp cevap verir. Bir soru seç ya da kendin yaz.</p>
+          <!-- role="log": yeni cevap gelince ekran okuyucu okur -->
+          <ul id="sohbet-alani" class="sohbet-alani" role="log" aria-label="Asistanla konuşma" tabindex="0" hidden></ul>
+          <div class="hazir-sorular">
+            <button class="ikinci-buton kucuk" type="button" onclick="hazirSoru(this)">En riskli dersim hangisi?</button>
+            <button class="ikinci-buton kucuk" type="button" onclick="hazirSoru(this)">Yarın gelmesem ne olur?</button>
+            <button class="ikinci-buton kucuk" type="button" onclick="hazirSoru(this)">Devamsızlık durumumu özetle</button>
+          </div>
+          <form class="soru-formu" onsubmit="soruGonder(event)">
+            <label class="gizli" for="soru">Sorun</label>
+            <input id="soru" type="text" maxlength="300" placeholder="Örn. Pazartesi gelmesem ne olur?" autocomplete="off">
+            <button id="sor-buton" class="ana-buton" type="submit">Sor</button>
+          </form>
+          <p class="asistan-not">Yapay zekâ hata yapabilir, kesin sayı için ders kartına bak. Soru sorunca sorun, ders adların, gün ve devamsızlık sayıların Cloudflare'deki yapay zekâ servisine gönderilir.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="icerik">
+      <!-- 3. Haftalık ders programı: günler sütun sütun -->
       <section class="bolum" aria-labelledby="program-baslik">
         <h2 id="program-baslik">Haftalık program</h2>
         <div id="program" class="program"></div>
       </section>
 
-      <!-- 3. Bütün dersler: arama, filtre, sıralama ve kartlar -->
+      <!-- 4. Bütün dersler: arama, filtre, sıralama ve kartlar -->
       <section class="bolum" aria-labelledby="dersler-baslik">
         <h2 id="dersler-baslik">Derslerim</h2>
 
@@ -103,7 +130,7 @@
 
     <footer class="alt">
       <p>Varsayılan hak 4 haftadır: %70 devam zorunluluğu olan 14 haftalık derste 14 × 0,30 = 4,2, yani 4 hafta gelmeme hakkın var. Okulunun kuralı farklıysa yönetim panelinden hakkı değiştir.</p>
-      <p>Veriler yalnızca bu tarayıcıda saklanır, başka cihazda görünmez.</p>
+      <p>Dersler yalnızca bu tarayıcıda saklanır, başka cihazda görünmez. Asistana soru sormadıkça hiçbir ders bilgisi dışarı gönderilmez.</p>
     </footer>
   </main>
 
@@ -113,5 +140,6 @@
 
   <script src="veri.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="asistan.js" defer></script>
 </body>
 </html>
