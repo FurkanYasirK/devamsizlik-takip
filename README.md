@@ -17,9 +17,10 @@ Ana sayfadaki "Asistana sor" bölümünde öğrenci sorusunu yazar, yapay zekâ 
 1. `asistan.js` her dersin kalan hakkını ve "1 hafta daha gelmezsen, 2 hafta daha gelmezsen" sonuçlarını hesaplar. Hesabı model yapmaz, çünkü testte yanlış hesapladığı görüldü.
 2. Soru ve bu özet, Cloudflare'de çalışan ara sunucuya (`asistan-sunucu/worker.js`) gönderilir.
 3. Ara sunucu soruyu Cloudflare Workers AI'daki Gemma 4 modeline sorar. Model hata verirse yedek modele (GLM 4.7 Flash) geçer.
-4. Cevap sohbet kutusunda görünür.
+4. Bazı mobil hatlar `workers.dev` adresini açmaz. Site o zaman kendiliğinden yedek yola geçer: Google Apps Script (`asistan-sunucu/google-yedek.gs`) soruyu aynı sunucuya iletir.
+5. Cevap sohbet kutusunda görünür.
 
-Kodda API anahtarı yoktur. Sunucu sadece bu siteden gelen istekleri kabul eder ve kişi başına dakikada yaklaşık 15 soruya izin verir. Soru sorulduğunda ders adları, günler ve devamsızlık sayıları Cloudflare'e gönderilir, hoca adları gönderilmez.
+Kodda API anahtarı yoktur. Sunucu tarayıcıda sadece bu siteden gelen istekleri kabul eder ve kişi başına dakikada yaklaşık 15 soruya izin verir. Soru sorulduğunda ders adları, günler ve devamsızlık sayıları Cloudflare'e (yedek yolda Google üzerinden) gönderilir, hoca adları gönderilmez.
 
 Yapay zekâ hata yapabilir. Kesin sayı için ders kartına bakılmalıdır.
 
@@ -65,7 +66,7 @@ Kurulum gerekmez. `index.html` dosyasını tarayıcıda açmak yeterlidir. Yapay
 - **HTML:** ana sayfa (`index.html`) ve yönetim paneli (`admin.html`)
 - **CSS:** ortak görünüm, açık/koyu tema renkleri (`style.css`), panele özel düzen (`admin.css`)
 - **JavaScript:** ortak veri fonksiyonları ve örnek veri (`veri.js`), tema (`tema.js`), ana sayfa (`app.js`), yapay zekâ sohbeti (`asistan.js`), yönetim paneli (`admin.js`)
-- **Yapay zekâ:** Cloudflare Workers ve Workers AI (`asistan-sunucu/`)
+- **Yapay zekâ:** Cloudflare Workers ve Workers AI, yedek yol için Google Apps Script (`asistan-sunucu/`)
 - **Font:** Inter (Google Fonts)
 
 Tasarım kararları `PRODUCT.md` ve `DESIGN.md` dosyalarında yazılıdır.
