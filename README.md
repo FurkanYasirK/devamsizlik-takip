@@ -4,6 +4,25 @@
 
 **Canlı site:** https://furkanyasirk.github.io/devamsizlik-takip/
 
+## Yapay zekâ özelliği: Devamsızlık Asistanı
+
+Ana sayfadaki "Asistana sor" bölümünde öğrenci sorusunu yazar, yapay zekâ kayıtlı derslerine bakıp Türkçe cevap verir. Örnek sorular: "En riskli dersim hangisi?", "Pazartesi gelmesem ne olur?", "Web Programlama dersine 2 hafta daha gelmesem?"
+
+![Devamsızlık Asistanı örnek dersler hakkındaki soruları cevaplıyor](ekran-goruntuleri/asistan.png)
+
+**Denemek için:** Siteyi aç, "Örnek derslerle dene" butonuna bas, hazır sorulardan birine tıkla.
+
+**Nasıl çalışır:**
+
+1. `asistan.js` her dersin kalan hakkını ve "1 hafta daha gelmezsen, 2 hafta daha gelmezsen" sonuçlarını hesaplar. Hesabı model yapmaz, çünkü testte yanlış hesapladığı görüldü.
+2. Soru ve bu özet, Cloudflare'de çalışan ara sunucuya (`asistan-sunucu/worker.js`) gönderilir.
+3. Ara sunucu soruyu Cloudflare Workers AI'daki Gemma 4 modeline sorar. Model hata verirse yedek modele (GLM 4.7 Flash) geçer.
+4. Cevap sohbet kutusunda görünür.
+
+Kodda API anahtarı yoktur. Sunucu sadece bu siteden gelen istekleri kabul eder ve kişi başına dakikada yaklaşık 15 soruya izin verir. Soru sorulduğunda ders adları, günler ve devamsızlık sayıları Cloudflare'e gönderilir, hoca adları gönderilmez.
+
+Yapay zekâ hata yapabilir. Kesin sayı için ders kartına bakılmalıdır.
+
 ## Özellikler
 
 **Ana sayfa (`index.html`)**
@@ -39,18 +58,19 @@ Veriler localStorage'da saklandığı için sayfa yenilense de kalır. İki sayf
 
 ## Çalıştırma
 
-Kurulum gerekmez. `index.html` dosyasını tarayıcıda açmak yeterlidir. Yönetim paneline sağ üstteki "Yönetim paneli" linkinden veya `admin.html` ile girilir.
+Kurulum gerekmez. `index.html` dosyasını tarayıcıda açmak yeterlidir. Yapay zekâ asistanı canlı sitede veya `http://localhost:8000` adresinde çalışır (`python -m http.server 8000`), dosya doğrudan açılınca çalışmaz. Yönetim paneline sağ üstteki "Yönetim paneli" linkinden veya `admin.html` ile girilir.
 
 ## Teknolojiler
 
 - **HTML:** ana sayfa (`index.html`) ve yönetim paneli (`admin.html`)
 - **CSS:** ortak görünüm, açık/koyu tema renkleri (`style.css`), panele özel düzen (`admin.css`)
-- **JavaScript:** ortak veri fonksiyonları ve örnek veri (`veri.js`), tema (`tema.js`), ana sayfa (`app.js`), yönetim paneli (`admin.js`)
+- **JavaScript:** ortak veri fonksiyonları ve örnek veri (`veri.js`), tema (`tema.js`), ana sayfa (`app.js`), yapay zekâ sohbeti (`asistan.js`), yönetim paneli (`admin.js`)
+- **Yapay zekâ:** Cloudflare Workers ve Workers AI (`asistan-sunucu/`)
 - **Font:** Inter (Google Fonts)
 
 Tasarım kararları `PRODUCT.md` ve `DESIGN.md` dosyalarında yazılıdır.
 
-Backend ve üyelik yoktur. Veriler yalnızca kullanılan tarayıcıda durur, başka cihazda görünmez.
+Üyelik ve veritabanı yoktur. Dersler yalnızca kullanılan tarayıcıda durur, başka cihazda görünmez. Tek sunucu parçası, asistanın ara sunucusudur.
 
 ## Proje süreci
 

@@ -19,13 +19,14 @@ Her ders için kalan devamsızlık hakkını göstermek. Başarı: öğrenci hi�
 ## Operating Context
 
 - Ana sayfa (`index.html`): ders kartları, kalan hak, + / − ile gelinmeyen haftayı işleme, arama, durum filtresi, sıralama.
+- Yapay zekâ asistanı (ana sayfa, `asistan.js`): kayıtlı dersler hakkında soru cevaplar. Sayıları kod hesaplar, model yorumlar.
 - Yönetim paneli (`admin.html`): genel bakış (istatistik kartları, son eklenenler), ders ekleme/düzenleme formu, ID'li dersler tablosu ve arama, onaylı silme. Hocanın ödev listesindeki CRUD maddeleri bu sayfada gösterilir.
 - Devamsızlık kuralı: %70 devam zorunluluğu, 14 haftalık derste 4 hafta hak (14 × 0,30 = 4,2). Hak her ders için değiştirilebilir.
 - Süreç belgeleri: README.md, AI_LOG.md (öğrencinin kendi yazacağı kısımlar AI tarafından doldurulmaz), GitHub issue + branch + PR akışı.
 
 ## Capabilities and Constraints
 
-- Sade HTML, CSS ve JavaScript. Framework, build adımı ve backend yok.
+- Sade HTML, CSS ve JavaScript. Framework ve build adımı yok. Tek sunucu parçası yapay zekâ asistanının Cloudflare Worker'ı (`asistan-sunucu/`).
 - Veriler localStorage'da (`devamsizlik-dersler`, `devamsizlik-son-id`). İki sayfa `veri.js` üzerinden aynı kaydı kullanır. Eski kayıtlar kaybolmamalı.
 - Kod öğrencinin seviyesinde kalmalı: for, if-else, düz fonksiyonlar, Türkçe değişken adları ve açıklamalar. Her satır hocaya açıklanabilmeli.
 - Ders alanları: id, ad, kod, hoca, gun, saat, derslik, hak, gelmedigim, eklenme.

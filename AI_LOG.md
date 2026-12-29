@@ -65,6 +65,22 @@
 
 ---
 
+## Tarih: 07.12.2026
+
+**Amaç:** Hocanın final için istediklerini tamamlamak: en az dört etiketli issue, en az iki branch, arama, filtreleme veya sıralama, yeni bir kullanıcı etkileşimi ve özellikleri ilgili branch üzerinden GitHub'a göndermek.
+
+**AI'a Sorduğum:** Hocanın istek listesini verdim ve "Buna göre kontrol et, eksikleri yapalım." dedim.
+
+**AI Önerisi:** Önce repoyu kontrol etti: 15 issue ve iki boş branch vardı ama arama, filtre/sıralama ve yeni etkileşim yoktu, #15 numaralı issue'nun etiketi de yoktu. Yeni etkileşim için açık duran #9 "Silinen dersi geri alma" issue'sunu önerdi, ben de onu seçtim. AI `ozellik` ve `dokumantasyon` etiketlerini oluşturdu, dört yeni issue açtı (#16 arama, #17 filtreleme, #18 sıralama, #19 dokümantasyon). Her özelliği ayrı branch'te yazdı (`ozellik/arama`, `ozellik/filtre-siralama`, `ozellik/geri-al`), her biri için Pull Request açıp `main`'e birleştirdi. Arama, filtre ve sıralamayı aynı `kaydetVeGoster` fonksiyonunun içinde birlikte çalışacak şekilde yazdı. Silme onay penceresini kaldırıp yerine 6 saniyelik "Geri al" bildirimi koydu. Her adımı tarayıcıda test etti; telefonda sıralama seçeneğinin yazısı kesildiği için yazıyı kısalttı.
+
+**Benim Eylemim:** Hocanın listesini AI'a verip eksikleri çıkarttım. Yeni etkileşim olarak önerilen fikirlerden "Silinen dersi geri alma"yı seçtim. Özelliklerin ayrı branch'lerde yapılıp Pull Request ile birleştirilmesini istedim, çünkü hoca böyle istemişti.
+
+**Ne Öğrendim:** Branch, `main`'i bozmadan ayrı bir kopyada çalışmak demek. İş bitince Pull Request ile `main`'e birleştiriliyor. Issue yapılacak işi anlatıyor, etiketler de işleri gruplandırıyor. Arama için `includes`, sıralama için `sort` kullanılıyor. `toLocaleLowerCase("tr")` yazılmazsa İ ve I harfleri yanlış eşleşiyor.
+
+**Sonraki Adım:** Hocanın istediği yönetim panelini eklemek.
+
+---
+
 ## Tarih: 17.12.2026
 
 **Amaç:** Hocanın istediği yönetim panelini (Admin Panel) eklemek: dashboard, ders ekleme, listeleme, güncelleme, silme (CRUD) ve verilerin kalıcı olması.
@@ -73,11 +89,11 @@
 
 **AI Önerisi:** Formda en az 5 alan istendiği için bir derse yeni alanlar eklemeyi önerdi ve seçenek sundu. Ben "ders programı" seçeneğini seçtim: ders kodu, öğretim görevlisi, gün, saat ve derslik eklendi, ID ve eklenme tarihi otomatik veriliyor. Ana sayfadaki ekleme formu ve Sil butonunun panele taşınmasını da seçtim. AI `admin.html`, `admin.css` ve `admin.js` dosyalarını yazdı. İki sayfanın ortak kullandığı okuma, kaydetme, ID verme ve durum fonksiyonlarını `veri.js` dosyasına taşıdı. Daha önce kaydedilmiş derslerin kaybolmaması için bu derslere otomatik ID verdi. Silinen dersin ID'si başka derse tekrar verilmesin diye son ID'yi ayrıca sakladı. Zorunlu alanları JavaScript ile kontrol edip hatayı alanın altına yazdı. Silme onayı için HTML'in `<dialog>` penceresini kullandı. Panel ve site ayrı sekmelerde açıkken değişiklik yenilemeden görünsün diye `storage` olayını dinledi. Ana sayfadaki Sil ve Geri al kaldırıldı, + ve − butonları ile arama, filtre ve sıralama kaldı. Her işlemi tarayıcıda test etti: eski verinin korunması, zorunlu alan uyarıları, ekleme, tabloda arama, düzenleme, onaylı silme, iki sekme arasında güncelleme, boş durumlar. Telefonda tablo sayfası yana taşıyordu, sebebini bulup düzeltti.
 
-**Benim Eylemim:** _(Kendim dolduracağım: paneli denediğimde neye baktım, neyi değiştirdim.)_
+**Benim Eylemim:** Derse hangi alanların ekleneceğini ben seçtim: "ders programı" seçeneğiyle kod, hoca, gün, saat ve derslik eklendi. Ders ekleme ve silmenin sadece panelde olmasına karar verdim, böylece ana sayfa sadece takip için kaldı.
 
-**Ne Öğrendim:** _(Kendim dolduracağım.)_
+**Ne Öğrendim:** CRUD; ekleme, okuma, güncelleme ve silme demek. Her dersin benzersiz bir ID'si olunca hangi dersin düzenleneceği veya silineceği karışmıyor. İki sayfa aynı localStorage kaydını kullandığı için ortak fonksiyonları `veri.js` dosyasında bir kere yazmak yetiyor. `storage` olayı, bir sekmedeki değişikliği diğer sekmeye haber veriyor.
 
-**Sonraki Adım:** _(Kendim dolduracağım.)_
+**Sonraki Adım:** Sitenin tasarımını yenilemek.
 
 ---
 
@@ -89,10 +105,30 @@
 
 **AI Önerisi:** Önceki tasarım kuralı (minimalist-ui) Inter'i yasakladığı için tasarım skill'i olarak impeccable'ı önerdi, ben de onu seçtim. Eklenecek özellikler için de seçenek sundu. Ben haftalık ders programını, devamsızlık geçmişini (#8) ve koyu temayı seçtim. Dersleri tek tek eklememek için örnek veri istedim. AI önce ürün bilgisini PRODUCT.md dosyasına yazdı. Sonra birkaç görsel yön çıkardı, ben "Kampüs Kartı" yönünü seçtim: her ders bir öğrenci kartı gibi görünüyor ve devamsızlık hakkı kartın altındaki deliklerle gösteriliyor. Her gelmediğim haftada bir delik deliniyor. Ana sayfaya "Bugün" bölümü ve haftalık program eklendi. Kartın altına tarihli devamsızlık geçmişi eklendi. Açık/koyu tema `tema.js` dosyasıyla yapıldı. Örnek dersler `veri.js` dosyasına eklendi. Panelde genel bakışa kalan toplam hak, durum dağılımı çubuğu ve sınıra en yakın dersler listesi geldi. Silme onayı penceresi örnek veri yüklerken de kullanılıyor. Tablo dizüstü ekranda taşınca Sil butonu görünmüyordu. AI işlem sütununu sağa sabitleyerek düzeltti. Her şeyi açık ve koyu temada, bilgisayar ve telefon genişliğinde tarayıcıda test etti, hocanın listesini madde madde yeniden denedi.
 
-**Benim Eylemim:** _(Kendim dolduracağım: yeni tasarımı denediğimde neye baktım, neyi değiştirdim.)_
+**Benim Eylemim:** Inter fontunu ben istedim. Tasarım skill'i olarak impeccable'ı, görünüm olarak da gösterilen yönler arasından "Kampüs Kartı"nı seçtim. Eklenecek özelliklerden haftalık programı, devamsızlık geçmişini ve koyu temayı seçtim, denemesi kolay olsun diye örnek veri istedim.
 
-**Ne Öğrendim:** _(Kendim dolduracağım.)_
+**Ne Öğrendim:** CSS değişkenleri sayesinde koyu tema için bütün kodu yeniden yazmak gerekmiyor, sadece renk değerleri değişiyor. Tasarım kararlarını DESIGN.md gibi bir dosyaya yazınca sonraki değişiklikler de aynı görünüme uyuyor.
 
-**Sonraki Adım:** _(Kendim dolduracağım.)_
+**Sonraki Adım:** Projeye yapay zekâ destekli bir özellik eklemek.
+
+---
+
+## Tarih: 30.12.2026
+
+**Amaç:** Son ödev için siteye çalışan bir yapay zekâ özelliği eklemek ve siteyi yeniden yayınlamak.
+
+**Kullandığım yapay zekâ araçları:** Kodu yazarken Claude Code. Sitedeki asistanda Cloudflare Workers AI üzerinde çalışan Gemma 4 modeli (`gemma-4-26b-a4b-it`), hata verirse yedek olarak GLM 4.7 Flash.
+
+**Eklediğim özellik:** Devamsızlık Asistanı. Ana sayfadaki sohbet kutusuna "En riskli dersim hangisi?" veya "Pazartesi gelmesem ne olur?" gibi sorular yazılıyor, asistan sitede kayıtlı derslere bakıp Türkçe cevap veriyor.
+
+**AI'a Sorduğum:** Ödev metnini verdim ve son ödev olduğu için eksiksiz olmasını istedim.
+
+**AI Önerisi:** Site herkese açık olduğu için API anahtarının koda yazılamayacağını söyledi ve üç servis seçeneği sundu. Hesap istemeyen ücretsiz bir servisi denedi ama o servis ders sorusuna yanlış cevap verdi. Bu yüzden Cloudflare Workers AI'ı önerdi. Sitedeki sohbeti `asistan.js` dosyasına, modele soran küçük ara sunucuyu `asistan-sunucu/worker.js` dosyasına yazdı. İlk testte model "2 hafta daha gelmesem?" sorusuna yanlış cevap verdi: sınır aşıldığı halde "dersten kalmazsın" dedi. AI bunu düzeltmek için bütün sonuçları `asistan.js` içinde hesaplatıp modele hazır verdi. Sonraki testte 12 sorunun hepsinde sayılar doğru çıktı. Konu dışı soruyu, boş ders listesini, bağlantı kopmasını, koyu temayı ve telefon genişliğini de tarayıcıda test etti.
+
+**Benim Eylemim:** Servis seçeneklerinden Cloudflare Workers AI'ı seçtim ve Cloudflare hesabımla giriş yapıp izin verdim. Bu dosyada boş kalan kısımları da AI'a benim ağzımdan yazdırdım.
+
+**Ne Öğrendim:** Yapay zekâ modeli basit bir çıkarma işleminde bile yanılabiliyor. Bu yüzden hesabı kod yapmalı, model sadece hazır bilgiyi yorumlamalı. GitHub Pages'te sunucu kodu çalışmadığı için yapay zekâya bağlanmak için ayrı bir ara sunucu gerekiyor. `fetch` ile bu sunucuya istek atılıyor, `await` ile cevap bekleniyor. CORS, sunucunun hangi sitelerden gelen istekleri kabul edeceğini belirliyor.
+
+**Sonraki Adım:** Bazı mobil hatlar `workers.dev` adresini açmadığı için asistanın sunucusunu kendi alan adıma bağlamak.
 
 ---
